@@ -40,13 +40,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================================
-       LOADER (SOLO EN INDEX.HTML)
+       LOADER (SOLO LA PRIMERA VEZ EN LA SESIÓN)
     ===================================================== */
     if (loader) {
-        window.addEventListener("load", () => {
-            setTimeout(() => loader.classList.add("loader--hidden"), 550);
-            setTimeout(() => { loader.style.display = "none"; }, 1450);
-        });
+        const loaderAlreadyShown = sessionStorage.getItem("vanteLoaderShown");
+        const hasSectionHash = window.location.hash && window.location.hash !== "#home";
+
+        if (loaderAlreadyShown || hasSectionHash) {
+            loader.style.display = "none";
+        } else {
+            sessionStorage.setItem("vanteLoaderShown", "true");
+            window.addEventListener("load", () => {
+                setTimeout(() => loader.classList.add("loader--hidden"), 550);
+                setTimeout(() => { loader.style.display = "none"; }, 1450);
+            });
+        }
     }
 
     /* =====================================================
