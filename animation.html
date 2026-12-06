@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation &amp; 3D — VANTE</title>
+    <meta name="theme-color" content="#0D0B14">
+    <link rel="icon" href="assets/ui/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar">
+            <a href="index.html" class="navbar__brand" aria-label="Go to home">
+                <img src="assets/logo/logo-white.png" alt="VANTE Logo" class="navbar__logo">
+            </a>
+            <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu">
+                <span></span><span></span>
+            </button>
+            <ul class="navbar__menu" id="navMenu">
+                <li><a href="photography.html">Photography</a></li>
+                <li><a href="videography.html">Videography</a></li>
+                <li><a href="animation.html" class="active">Animation</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="page-hero">
+            <div class="page-hero__inner reveal">
+                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow">Motion • Form • Atmosphere</p>
+                <h1 class="page-hero__title">Animation &amp; 3D</h1>
+                <p class="page-hero__text">
+                    Click any project to expand renders, full video links, and technical 3D breakdowns.
+                </p>
+            </div>
+        </section>
+
+        <section class="animation section">
+            <div class="project-list">
+
+                <article class="project-card reveal" data-project-id="anim-hospital">
+                    <div class="project-card__media">
+                        <span class="card-badge">3D • Breakdown</span>
+                        <video autoplay muted loop playsinline preload="metadata">
+                            <source src="animation/project-01/showcase.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-card__content">
+                        <p class="project-card__category">Animation &amp; 3D</p>
+                        <h2 class="project-card__title">Hospital Corridor</h2>
+                        <p class="project-card__description">
+                            A dark corridor sequence focused on cinematic lighting, horror atmosphere, flickering emergency lights and environmental tension.
+                        </p>
+                        <ul class="project-card__meta">
+                            <li>Blender</li>
+                            <li>Lighting</li>
+                            <li>Environment Design</li>
+                        </ul>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-project-id="anim-shattered-veil">
+                    <div class="project-card__media">
+                        <span class="card-badge">Worldbuilding</span>
+                        <video autoplay muted loop playsinline preload="metadata">
+                            <source src="animation/project-02/showcase.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-card__content">
+                        <p class="project-card__category">Game Concept</p>
+                        <h2 class="project-card__title">Shattered Veil</h2>
+                        <p class="project-card__description">
+                            Visual exploration for a dark fantasy post-apocalyptic world combining ritual magic, corrupted lifeforms and worn futuristic structures.
+                        </p>
+                        <ul class="project-card__meta">
+                            <li>Concept Art</li>
+                            <li>Worldbuilding</li>
+                            <li>3D Blocking</li>
+                        </ul>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-project-id="anim-creature">
+                    <div class="project-card__media">
+                        <span class="card-badge">Creature Study</span>
+                        <video autoplay muted loop playsinline preload="metadata">
+                            <source src="animation/project-03/showcase.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-card__content">
+                        <p class="project-card__category">Character / Creature</p>
+                        <h2 class="project-card__title">Creature Study</h2>
+                        <p class="project-card__description">
+                            Character or creature animation study focused on silhouette, physicality, mood and dramatic presentation.
+                        </p>
+                        <ul class="project-card__meta">
+                            <li>Animation</li>
+                            <li>Creature Design</li>
+                            <li>Rendering</li>
+                        </ul>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="subpage-cta section">
+            <div class="subpage-cta__box reveal">
+                <p class="section-heading__eyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title">Explore more visual work</h2>
+                <p class="subpage-cta__text">Browse the photography archive, watch videography reels, or get in touch.</p>
+                <div class="subpage-cta__actions">
+                    <a href="index.html#contact" class="button button--primary">Work With VANTE</a>
+                    <a href="photography.html" class="button button--ghost">Photography &rarr;</a>
+                    <a href="videography.html" class="button button--ghost">Videography &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
+            <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
+            <a href="#top" class="footer__top">Back to top</a>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&lsaquo;</button>
+        <div class="lightbox__content"><img src="" alt="Expanded portfolio image" id="lightboxImage"></div>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

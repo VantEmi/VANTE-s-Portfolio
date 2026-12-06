@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videography — VANTE</title>
+    <meta name="theme-color" content="#0D0B14">
+    <link rel="icon" href="assets/ui/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar">
+            <a href="index.html" class="navbar__brand" aria-label="Go to home">
+                <img src="assets/logo/logo-white.png" alt="VANTE Logo" class="navbar__logo">
+            </a>
+            <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu">
+                <span></span><span></span>
+            </button>
+            <ul class="navbar__menu" id="navMenu">
+                <li><a href="photography.html">Photography</a></li>
+                <li><a href="videography.html" class="active">Videography</a></li>
+                <li><a href="animation.html">Animation</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="page-hero">
+            <div class="page-hero__inner reveal">
+                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow">Film • Production • Post-Production</p>
+                <h1 class="page-hero__title">Videography</h1>
+                <p class="page-hero__text">
+                    Filter between full productions and dedicated video editing work. Click any project to watch the preview, access the full video, and view BTS details.
+                </p>
+            </div>
+        </section>
+
+        <section class="videography section">
+            <!-- FILTROS: PRODUCTION vs VIDEO EDITING -->
+            <div class="filter-bar reveal" aria-label="Videography filters">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="production">Production</button>
+                <button class="filter-button" data-filter="editing">Video Editing</button>
+            </div>
+
+            <div class="video-grid">
+                <!--
+                    PARA AGREGAR UN VIDEO NUEVO:
+                    1. Agrégalo en js/projects.js con su previewVideo y fullVideoUrl (YouTube/Vimeo).
+                    2. Duplica un <article> y asigna data-category="production" o "editing" y su data-project-id.
+                -->
+
+                <article class="video-card reveal" data-category="production" data-project-id="video-music-01">
+                    <div class="video-card__media">
+                        <span class="card-badge">Production</span>
+                        <video autoplay muted loop playsinline preload="metadata" poster="videography/music-videos/cover.jpg">
+                            <source src="videography/music-videos/preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-card__content">
+                        <p class="video-card__category">Production • Music Video</p>
+                        <h2 class="video-card__title">Music Video Project</h2>
+                        <p class="video-card__text">A rhythm-driven visual piece directed, filmed and graded to support musical identity.</p>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="video-card reveal" data-category="production" data-project-id="video-short-01">
+                    <div class="video-card__media">
+                        <span class="card-badge">Production</span>
+                        <video autoplay muted loop playsinline preload="metadata" poster="videography/short-films/cover.jpg">
+                            <source src="videography/short-films/preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-card__content">
+                        <p class="video-card__category">Production • Short Film</p>
+                        <h2 class="video-card__title">Narrative Short Film</h2>
+                        <p class="video-card__text">Narrative visual storytelling using silence, pacing, framing and emotional tension.</p>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="video-card reveal" data-category="editing" data-project-id="video-edit-01">
+                    <div class="video-card__media">
+                        <span class="card-badge">Video Editing</span>
+                        <video autoplay muted loop playsinline preload="metadata" poster="videography/editing/commercial-cover.jpg">
+                            <source src="videography/editing/commercial-preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-card__content">
+                        <p class="video-card__category">Video Editing • Commercial</p>
+                        <h2 class="video-card__title">Commercial Edit &amp; Color</h2>
+                        <p class="video-card__text">Fast-paced commercial edit with sound design and cinematic grading in DaVinci Resolve.</p>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="video-card reveal" data-category="editing" data-project-id="video-edit-02">
+                    <div class="video-card__media">
+                        <span class="card-badge">Video Editing</span>
+                        <video autoplay muted loop playsinline preload="metadata" poster="videography/editing/content-cover.jpg">
+                            <source src="videography/editing/content-preview.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-card__content">
+                        <p class="video-card__category">Video Editing • Content</p>
+                        <h2 class="video-card__title">YouTube / Content Editing</h2>
+                        <p class="video-card__text">Dynamic editing built around retention, pacing, custom subtitles and motion graphics.</p>
+                        <div class="video-card__footer">
+                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="subpage-cta section">
+            <div class="subpage-cta__box reveal">
+                <p class="section-heading__eyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title">Explore more visual work</h2>
+                <p class="subpage-cta__text">Browse the photography archive, dive into 3D animation projects, or start a conversation.</p>
+                <div class="subpage-cta__actions">
+                    <a href="index.html#contact" class="button button--primary">Start a Project</a>
+                    <a href="photography.html" class="button button--ghost">Photography &rarr;</a>
+                    <a href="animation.html" class="button button--ghost">Animation &amp; 3D &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
+            <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
+            <a href="#top" class="footer__top">Back to top</a>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&lsaquo;</button>
+        <div class="lightbox__content"><img src="" alt="Expanded portfolio image" id="lightboxImage"></div>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

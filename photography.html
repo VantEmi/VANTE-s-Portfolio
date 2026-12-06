@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography — VANTE</title>
+    <meta name="theme-color" content="#0D0B14">
+    <link rel="icon" href="assets/ui/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar">
+            <a href="index.html" class="navbar__brand" aria-label="Go to home">
+                <img src="assets/logo/logo-white.png" alt="VANTE Logo" class="navbar__logo">
+            </a>
+            <button class="navbar__toggle" id="navToggle" aria-label="Open navigation menu">
+                <span></span><span></span>
+            </button>
+            <ul class="navbar__menu" id="navMenu">
+                <li><a href="photography.html" class="active">Photography</a></li>
+                <li><a href="videography.html">Videography</a></li>
+                <li><a href="animation.html">Animation</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="page-hero">
+            <div class="page-hero__inner reveal">
+                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow">Light • Emotion • Composition</p>
+                <h1 class="page-hero__title">Photography</h1>
+                <p class="page-hero__text">
+                    Click any session to view the full photo series, camera notes, and behind-the-scenes breakdown.
+                </p>
+            </div>
+        </section>
+
+        <section class="photography section">
+            <div class="filter-bar reveal" aria-label="Photography filters">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="portraits">Portraits</button>
+                <button class="filter-button" data-filter="concerts">Concerts</button>
+                <button class="filter-button" data-filter="wildlife">Wildlife</button>
+                <button class="filter-button" data-filter="products">Products</button>
+                <button class="filter-button" data-filter="cinematic">Cinematic</button>
+                <button class="filter-button" data-filter="miscellaneous">Misc</button>
+            </div>
+
+            <div class="photo-grid">
+                <!--
+                    PARA AGREGAR UNA SESIÓN NUEVA:
+                    1. Agrega los datos de la sesión en js/projects.js con un ID nuevo (ej. "photo-portraits-02").
+                    2. Duplica un <button> de abajo y ponle el mismo data-project-id y data-category.
+                -->
+
+                <button class="photo-item reveal" data-category="portraits" data-project-id="photo-portraits-01">
+                    <span class="card-badge">Session • BTS</span>
+                    <img src="photography/portraits/portrait-01.jpg" alt="Studio Portrait Series" loading="lazy">
+                    <span>Studio Portrait Series</span>
+                </button>
+
+                <button class="photo-item reveal" data-category="concerts" data-project-id="photo-concerts-01">
+                    <span class="card-badge">Series</span>
+                    <img src="photography/concerts/concert-01.jpg" alt="Stage & Sound" loading="lazy">
+                    <span>Stage &amp; Sound</span>
+                </button>
+
+                <button class="photo-item reveal" data-category="wildlife" data-project-id="photo-wildlife-01">
+                    <span class="card-badge">Series</span>
+                    <img src="photography/wildlife/wildlife-01.jpg" alt="Urban & Forest Fauna" loading="lazy">
+                    <span>Urban &amp; Forest Fauna</span>
+                </button>
+
+                <button class="photo-item reveal" data-category="products" data-project-id="photo-products-01">
+                    <span class="card-badge">Series</span>
+                    <img src="photography/products/product-01.jpg" alt="Commercial Product Study" loading="lazy">
+                    <span>Commercial Product Study</span>
+                </button>
+
+                <button class="photo-item reveal" data-category="cinematic" data-project-id="photo-cinematic-01">
+                    <span class="card-badge">Series</span>
+                    <img src="photography/cinematic/cinematic-01.jpg" alt="Light Studies" loading="lazy">
+                    <span>Light Studies</span>
+                </button>
+
+                <button class="photo-item reveal" data-category="miscellaneous" data-project-id="photo-misc-01">
+                    <span class="card-badge">Series</span>
+                    <img src="photography/miscellaneous/misc-01.jpg" alt="Visual Diary" loading="lazy">
+                    <span>Visual Diary</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="subpage-cta section">
+            <div class="subpage-cta__box reveal">
+                <p class="section-heading__eyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title">Want to see work in motion?</h2>
+                <p class="subpage-cta__text">Explore videography and 3D animation projects, or reach out to book a session.</p>
+                <div class="subpage-cta__actions">
+                    <a href="index.html#contact" class="button button--primary">Book a Session</a>
+                    <a href="videography.html" class="button button--ghost">Videography &rarr;</a>
+                    <a href="animation.html" class="button button--ghost">Animation &amp; 3D &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
+            <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
+            <a href="#top" class="footer__top">Back to top</a>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&lsaquo;</button>
+        <div class="lightbox__content"><img src="" alt="Expanded portfolio image" id="lightboxImage"></div>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,32 +1,15 @@
 /* =========================================================
-   VANTE PORTFOLIO — script.js
+   VANTE PORTFOLIO — js/script.js (v3 Multi-Page + Project Modal)
    Brand: VANTE
    Author: Emiliano Cervantes
-   Functions:
-   - Loader
-   - Custom cursor
-   - Navbar mobile
-   - Scroll progress
-   - Scroll reveal
-   - Active nav links
-   - Photography filters
-   - Lightbox
-   - Video autoplay control
-   - Current year
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-    /* =====================================================
-       ELEMENTOS BASE
-    ===================================================== */
-
     const body = document.body;
 
     const loader = document.getElementById("loader");
-
     const cursor = document.getElementById("cursor");
     const cursorDot = document.getElementById("cursorDot");
-
     const scrollProgress = document.getElementById("scrollProgress");
 
     const siteHeader = document.getElementById("siteHeader");
@@ -35,63 +18,48 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = document.querySelectorAll(".navbar__menu a");
 
     const revealElements = document.querySelectorAll(".reveal");
-
     const filterButtons = document.querySelectorAll(".filter-button");
-    const photoItems = document.querySelectorAll(".photo-item");
+    const filterableItems = document.querySelectorAll("[data-category]");
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const lightboxClose = document.getElementById("lightboxClose");
     const lightboxPrev = document.getElementById("lightboxPrev");
     const lightboxNext = document.getElementById("lightboxNext");
-    const lightboxTriggers = document.querySelectorAll("[data-lightbox]");
 
     const currentYear = document.getElementById("currentYear");
 
-    let lightboxImages = [];
+    let activeLightboxImages = [];
     let currentLightboxIndex = 0;
 
     /* =====================================================
        CURRENT YEAR
     ===================================================== */
-
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
     /* =====================================================
-       LOADER
+       LOADER (SOLO EN INDEX.HTML)
     ===================================================== */
-
-    window.addEventListener("load", () => {
-        if (!loader) return;
-
-        setTimeout(() => {
-            loader.classList.add("loader--hidden");
-        }, 650);
-
-        setTimeout(() => {
-            loader.style.display = "none";
-        }, 1600);
-    });
+    if (loader) {
+        window.addEventListener("load", () => {
+            setTimeout(() => loader.classList.add("loader--hidden"), 550);
+            setTimeout(() => { loader.style.display = "none"; }, 1450);
+        });
+    }
 
     /* =====================================================
        CUSTOM CURSOR
     ===================================================== */
-
     const isTouchDevice = window.matchMedia("(hover: none)").matches;
 
     if (!isTouchDevice && cursor && cursorDot) {
-        let mouseX = 0;
-        let mouseY = 0;
-
-        let cursorX = 0;
-        let cursorY = 0;
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
 
         document.addEventListener("mousemove", (event) => {
             mouseX = event.clientX;
             mouseY = event.clientY;
-
             cursorDot.style.left = `${mouseX}px`;
             cursorDot.style.top = `${mouseY}px`;
         });
@@ -99,27 +67,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const animateCursor = () => {
             cursorX += (mouseX - cursorX) * 0.14;
             cursorY += (mouseY - cursorY) * 0.14;
-
             cursor.style.left = `${cursorX}px`;
             cursor.style.top = `${cursorY}px`;
-
             requestAnimationFrame(animateCursor);
         };
-
         animateCursor();
 
-        const hoverTargets = document.querySelectorAll(
-            "a, button, .featured-card, .project-card, .video-card, .photo-item, .gallery-thumb"
-        );
-
-        hoverTargets.forEach((target) => {
-            target.addEventListener("mouseenter", () => {
+        document.addEventListener("mouseover", (e) => {
+            if (e.target.closest("a, button, [data-project-id], .discipline-card")) {
                 cursor.classList.add("is-hovering");
-            });
+            }
+        });
 
-            target.addEventListener("mouseleave", () => {
+        document.addEventListener("mouseout", (e) => {
+            if (e.target.closest("a, button, [data-project-id], .discipline-card")) {
                 cursor.classList.remove("is-hovering");
-            });
+            }
         });
 
         document.addEventListener("mouseleave", () => {
@@ -136,10 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================================
        NAVBAR MOBILE
     ===================================================== */
-
     const closeMobileMenu = () => {
         if (!navToggle || !navMenu) return;
-
         navToggle.classList.remove("is-open");
         navMenu.classList.remove("is-open");
         body.classList.remove("no-scroll");
@@ -147,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const openMobileMenu = () => {
         if (!navToggle || !navMenu) return;
-
         navToggle.classList.add("is-open");
         navMenu.classList.add("is-open");
         body.classList.add("no-scroll");
@@ -155,141 +115,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (navToggle && navMenu) {
         navToggle.addEventListener("click", () => {
-            const isOpen = navMenu.classList.contains("is-open");
-
-            if (isOpen) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
+            if (navMenu.classList.contains("is-open")) closeMobileMenu();
+            else openMobileMenu();
         });
     }
 
-    navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            closeMobileMenu();
-        });
-    });
-
+    navLinks.forEach((link) => link.addEventListener("click", closeMobileMenu));
     window.addEventListener("resize", () => {
-        if (window.innerWidth > 860) {
-            closeMobileMenu();
-        }
+        if (window.innerWidth > 860) closeMobileMenu();
     });
 
     /* =====================================================
        SCROLL HEADER + PROGRESS BAR
     ===================================================== */
-
     const updateScrollUI = () => {
         const scrollTop = window.scrollY;
         const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollPercent = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
 
-        if (scrollProgress) {
-            scrollProgress.style.width = `${scrollPercent}%`;
-        }
-
-        if (siteHeader) {
-            if (scrollTop > 40) {
-                siteHeader.classList.add("scrolled");
-            } else {
-                siteHeader.classList.remove("scrolled");
-            }
-        }
+        if (scrollProgress) scrollProgress.style.width = `${scrollPercent}%`;
+        if (siteHeader) siteHeader.classList.toggle("scrolled", scrollTop > 40);
     };
 
     updateScrollUI();
-
     window.addEventListener("scroll", updateScrollUI);
 
     /* =====================================================
        SCROLL REVEAL
     ===================================================== */
-
     if ("IntersectionObserver" in window) {
         const revealObserver = new IntersectionObserver(
             (entries, observer) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-
                     entry.target.classList.add("is-visible");
                     observer.unobserve(entry.target);
                 });
             },
-            {
-                threshold: 0.14,
-                rootMargin: "0px 0px -40px 0px"
-            }
+            { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
         );
-
-        revealElements.forEach((element) => {
-            revealObserver.observe(element);
-        });
+        revealElements.forEach((el) => revealObserver.observe(el));
     } else {
-        revealElements.forEach((element) => {
-            element.classList.add("is-visible");
-        });
+        revealElements.forEach((el) => el.classList.add("is-visible"));
     }
 
     /* =====================================================
-       ACTIVE NAV LINKS
+       FILTROS (FUNCIONA EN PHOTOGRAPHY Y VIDEOGRAPHY)
     ===================================================== */
-
-    const sections = document.querySelectorAll("section[id]");
-
-    if ("IntersectionObserver" in window && sections.length > 0) {
-        const navObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-
-                    const sectionId = entry.target.getAttribute("id");
-
-                    navLinks.forEach((link) => {
-                        link.classList.remove("active");
-
-                        const href = link.getAttribute("href");
-
-                        if (href === `#${sectionId}`) {
-                            link.classList.add("active");
-                        }
-                    });
-                });
-            },
-            {
-                threshold: 0.35
-            }
-        );
-
-        sections.forEach((section) => {
-            navObserver.observe(section);
-        });
-    }
-
-    /* =====================================================
-       PHOTOGRAPHY FILTERS
-    ===================================================== */
-
     filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const filter = button.getAttribute("data-filter");
 
-            filterButtons.forEach((btn) => {
-                btn.classList.remove("active");
-            });
-
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
             button.classList.add("active");
 
-            photoItems.forEach((item) => {
+            filterableItems.forEach((item) => {
                 const category = item.getAttribute("data-category");
-
                 if (filter === "all" || category === filter) {
                     item.classList.remove("is-hidden");
-
-                    setTimeout(() => {
-                        item.classList.add("is-visible");
-                    }, 30);
+                    setTimeout(() => item.classList.add("is-visible"), 25);
                 } else {
                     item.classList.add("is-hidden");
                     item.classList.remove("is-visible");
@@ -299,297 +183,334 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* =====================================================
-       LIGHTBOX
+       FALLBACK ROBUSTO PARA IMÁGENES Y VIDEOS FALTANTES
     ===================================================== */
+    const applyImageFallback = (image) => {
+        if (!image || image.dataset.fallbackApplied || image.id === "lightboxImage") return;
+        image.dataset.fallbackApplied = "true";
+        image.style.opacity = "0";
 
-    lightboxImages = Array.from(lightboxTriggers).map((trigger) => {
-        return trigger.getAttribute("data-lightbox");
-    });
+        const parent = image.parentElement;
+        if (!parent) return;
 
-    const openLightbox = (index) => {
-        if (!lightbox || !lightboxImage || lightboxImages.length === 0) return;
+        parent.style.background =
+            "linear-gradient(135deg, rgba(95, 75, 139, 0.32), rgba(21, 17, 31, 0.96))";
 
-        currentLightboxIndex = index;
+        if (!parent.querySelector(".missing-media-label")) {
+            const label = document.createElement("span");
+            label.className = "missing-media-label";
+            label.textContent = "Add media";
+            parent.style.position = "relative";
+            parent.appendChild(label);
+        }
+    };
 
-        const imageSrc = lightboxImages[currentLightboxIndex];
+    const applyVideoFallback = (video) => {
+        if (!video || video.dataset.fallbackApplied) return;
+        video.dataset.fallbackApplied = "true";
 
-        lightboxImage.src = imageSrc;
-        lightboxImage.alt = "Expanded VANTE portfolio image";
+        const parent = video.parentElement;
+        if (!parent) return;
 
+        parent.style.background =
+            "linear-gradient(135deg, rgba(95, 75, 139, 0.25), rgba(13, 11, 20, 0.96))";
+
+        if (!parent.querySelector(".missing-media-label")) {
+            const label = document.createElement("span");
+            label.className = "missing-media-label";
+            label.textContent = "Add video";
+            parent.style.position = "relative";
+            parent.appendChild(label);
+        }
+    };
+
+    const bindMediaFallbacks = (root = document) => {
+        root.querySelectorAll("img").forEach((img) => {
+            if (img.id === "lightboxImage") return;
+            if (img.complete && img.naturalWidth === 0) {
+                applyImageFallback(img);
+            } else {
+                img.addEventListener("error", () => applyImageFallback(img));
+            }
+        });
+
+        root.querySelectorAll("video").forEach((video) => {
+            video.addEventListener("error", () => applyVideoFallback(video));
+            video.querySelectorAll("source").forEach((source) => {
+                source.addEventListener("error", () => applyVideoFallback(video));
+            });
+        });
+    };
+
+    bindMediaFallbacks(document);
+
+    /* =====================================================
+       LIGHTBOX (VISOR FULLSCREEN PARA FOTOS DENTRO DEL MODAL)
+    ===================================================== */
+    const openLightboxWithList = (imagesList, startIndex) => {
+        if (!lightbox || !lightboxImage || !imagesList.length) return;
+        activeLightboxImages = imagesList;
+        currentLightboxIndex = startIndex;
+
+        lightboxImage.src = activeLightboxImages[currentLightboxIndex];
         lightbox.classList.add("is-open");
         lightbox.setAttribute("aria-hidden", "false");
-
-        body.classList.add("no-scroll");
     };
 
     const closeLightbox = () => {
         if (!lightbox || !lightboxImage) return;
-
         lightbox.classList.remove("is-open");
         lightbox.setAttribute("aria-hidden", "true");
-
-        body.classList.remove("no-scroll");
-
-        setTimeout(() => {
-            lightboxImage.src = "";
-        }, 300);
+        setTimeout(() => { lightboxImage.src = ""; }, 250);
     };
 
     const showNextImage = () => {
-        if (lightboxImages.length === 0) return;
-
-        currentLightboxIndex++;
-
-        if (currentLightboxIndex >= lightboxImages.length) {
-            currentLightboxIndex = 0;
-        }
-
-        lightboxImage.src = lightboxImages[currentLightboxIndex];
+        if (!activeLightboxImages.length) return;
+        currentLightboxIndex = (currentLightboxIndex + 1) % activeLightboxImages.length;
+        lightboxImage.src = activeLightboxImages[currentLightboxIndex];
     };
 
     const showPrevImage = () => {
-        if (lightboxImages.length === 0) return;
-
-        currentLightboxIndex--;
-
-        if (currentLightboxIndex < 0) {
-            currentLightboxIndex = lightboxImages.length - 1;
-        }
-
-        lightboxImage.src = lightboxImages[currentLightboxIndex];
+        if (!activeLightboxImages.length) return;
+        currentLightboxIndex =
+            (currentLightboxIndex - 1 + activeLightboxImages.length) % activeLightboxImages.length;
+        lightboxImage.src = activeLightboxImages[currentLightboxIndex];
     };
 
-    lightboxTriggers.forEach((trigger, index) => {
-        trigger.addEventListener("click", () => {
-            openLightbox(index);
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxNext) lightboxNext.addEventListener("click", showNextImage);
+    if (lightboxPrev) lightboxPrev.addEventListener("click", showPrevImage);
+    if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    }
+
+    /* =====================================================
+       VENTANA EXPANDIBLE DE PROYECTO (PROJECT MODAL)
+    ===================================================== */
+    let projectModal = document.getElementById("projectModal");
+
+    if (!projectModal && window.VANTE_PROJECTS) {
+        projectModal = document.createElement("div");
+        projectModal.id = "projectModal";
+        projectModal.className = "project-modal";
+        projectModal.setAttribute("aria-hidden", "true");
+        projectModal.innerHTML = `
+            <div class="project-modal__dialog" role="dialog" aria-modal="true">
+                <button class="project-modal__close" id="projectModalClose" aria-label="Close project">&times;</button>
+                <div class="project-modal__body" id="projectModalBody"></div>
+            </div>
+        `;
+        document.body.appendChild(projectModal);
+    }
+
+    const projectModalBody = document.getElementById("projectModalBody");
+    const projectModalClose = document.getElementById("projectModalClose");
+
+    const closeProjectModal = () => {
+        if (!projectModal) return;
+        projectModal.classList.remove("is-open");
+        projectModal.setAttribute("aria-hidden", "true");
+        body.classList.remove("no-scroll");
+
+        // Pausa cualquier video dentro del modal al cerrarlo
+        projectModal.querySelectorAll("video").forEach((v) => v.pause());
+    };
+
+    const openProjectModal = (projectId) => {
+        if (!projectModal || !projectModalBody || !window.VANTE_PROJECTS) return;
+        const project = window.VANTE_PROJECTS[projectId];
+        if (!project) return;
+
+        // 1. Specs HTML
+        const specsHtml = (project.specs && project.specs.length)
+            ? `<div class="project-modal__specs">
+                ${project.specs.map((s) => `
+                    <div class="project-modal__spec-row">
+                        <small>${s.label}</small>
+                        <span>${s.value}</span>
+                    </div>
+                `).join("")}
+               </div>`
+            : "";
+
+        // 2. Preview Video + Link al proyecto completo (para Video y Animación)
+        let videoHtml = "";
+        if (project.previewVideo || project.fullVideoUrl) {
+            const videoPlayer = project.previewVideo
+                ? `<div class="project-modal__video-box">
+                       <video autoplay muted loop playsinline controls preload="metadata" poster="${project.cover || ""}">
+                           <source src="${project.previewVideo}" type="video/mp4">
+                       </video>
+                   </div>`
+                : "";
+
+            const fullLinkBtn = project.fullVideoUrl
+                ? `<div class="project-modal__cta">
+                       <a href="${project.fullVideoUrl}" class="button button--primary" target="_blank" rel="noopener noreferrer">
+                           ${project.fullVideoLabel || "Watch Full Project"} &rarr;
+                       </a>
+                   </div>`
+                : "";
+
+            videoHtml = `<div class="project-modal__video-wrap">${videoPlayer}${fullLinkBtn}</div>`;
+        }
+
+        // 3. Galería de la sesión / renders
+        const galleryImages = project.gallery || [];
+        const galleryHtml = galleryImages.length
+            ? `<h3 class="project-modal__section-title">Project Gallery</h3>
+               <div class="project-modal__gallery">
+                   ${galleryImages.map((src, idx) => `
+                       <button class="project-modal__gallery-btn" data-modal-img-index="${idx}">
+                           <img src="${src}" alt="${project.title} image ${idx + 1}" loading="lazy">
+                       </button>
+                   `).join("")}
+               </div>`
+            : "";
+
+        // 4. Behind The Scenes / Breakdown
+        const btsItems = project.bts || [];
+        const btsHtml = btsItems.length
+            ? `<h3 class="project-modal__section-title">Behind The Scenes / Breakdown</h3>
+               <div class="project-modal__bts-grid">
+                   ${btsItems.map((item, idx) => `
+                       <figure class="project-modal__bts-card">
+                           <button data-modal-bts-index="${idx}">
+                               <img src="${item.src}" alt="Behind the scenes ${idx + 1}" loading="lazy">
+                           </button>
+                           ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ""}
+                       </figure>
+                   `).join("")}
+               </div>`
+            : "";
+
+        projectModalBody.innerHTML = `
+            <div class="project-modal__header">
+                <div class="project-modal__meta-top">
+                    <span>${project.categoryLabel || project.discipline}</span>
+                    ${project.year ? `<span>• ${project.year}</span>` : ""}
+                </div>
+                <h2 class="project-modal__title">${project.title}</h2>
+                ${project.role ? `<p class="project-modal__role">Role: ${project.role}</p>` : ""}
+            </div>
+
+            <div class="project-modal__info">
+                <p class="project-modal__description">${project.description || ""}</p>
+                ${specsHtml}
+            </div>
+
+            ${videoHtml}
+            ${galleryHtml}
+            ${btsHtml}
+        `;
+
+        // Activar fallbacks y lightbox dentro del modal recién creado
+        bindMediaFallbacks(projectModalBody);
+
+        const allModalImages = [
+            ...galleryImages,
+            ...btsItems.map((b) => b.src)
+        ];
+
+        projectModalBody.querySelectorAll("[data-modal-img-index]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const idx = parseInt(btn.getAttribute("data-modal-img-index"), 10);
+                openLightboxWithList(allModalImages, idx);
+            });
+        });
+
+        projectModalBody.querySelectorAll("[data-modal-bts-index]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const idx = galleryImages.length + parseInt(btn.getAttribute("data-modal-bts-index"), 10);
+                openLightboxWithList(allModalImages, idx);
+            });
+        });
+
+        projectModal.classList.add("is-open");
+        projectModal.setAttribute("aria-hidden", "false");
+        body.classList.add("no-scroll");
+        projectModal.querySelector(".project-modal__dialog").scrollTop = 0;
+    };
+
+    // Conectar todos los elementos con data-project-id
+    document.querySelectorAll("[data-project-id]").forEach((trigger) => {
+        trigger.addEventListener("click", (e) => {
+            // Si el usuario hizo clic en un enlace directo externo, respeta el enlace
+            if (e.target.closest("a[href^='http']")) return;
+            e.preventDefault();
+            openProjectModal(trigger.getAttribute("data-project-id"));
         });
     });
 
-    if (lightboxClose) {
-        lightboxClose.addEventListener("click", closeLightbox);
-    }
-
-    if (lightboxNext) {
-        lightboxNext.addEventListener("click", showNextImage);
-    }
-
-    if (lightboxPrev) {
-        lightboxPrev.addEventListener("click", showPrevImage);
-    }
-
-    if (lightbox) {
-        lightbox.addEventListener("click", (event) => {
-            const clickedOutsideImage = event.target === lightbox;
-
-            if (clickedOutsideImage) {
-                closeLightbox();
-            }
+    if (projectModalClose) projectModalClose.addEventListener("click", closeProjectModal);
+    if (projectModal) {
+        projectModal.addEventListener("click", (e) => {
+            if (e.target === projectModal) closeProjectModal();
         });
     }
 
     document.addEventListener("keydown", (event) => {
-        const isLightboxOpen = lightbox && lightbox.classList.contains("is-open");
-
-        if (!isLightboxOpen) return;
-
-        if (event.key === "Escape") {
-            closeLightbox();
+        if (lightbox && lightbox.classList.contains("is-open")) {
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowRight") showNextImage();
+            if (event.key === "ArrowLeft") showPrevImage();
+            return;
         }
-
-        if (event.key === "ArrowRight") {
-            showNextImage();
-        }
-
-        if (event.key === "ArrowLeft") {
-            showPrevImage();
+        if (projectModal && projectModal.classList.contains("is-open") && event.key === "Escape") {
+            closeProjectModal();
         }
     });
 
     /* =====================================================
        VIDEO AUTOPLAY CONTROL
-       Pausa videos cuando no están visibles para ahorrar rendimiento.
     ===================================================== */
-
     const videos = document.querySelectorAll("video");
-
-    videos.forEach((video) => {
-        video.muted = true;
-        video.playsInline = true;
-
-        const playVideo = () => {
-            const playPromise = video.play();
-
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    // Algunos navegadores bloquean autoplay.
-                    // No pasa nada: el usuario podrá reproducirlo manualmente.
-                });
-            }
-        };
-
-        playVideo();
-    });
-
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && videos.length > 0) {
         const videoObserver = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     const video = entry.target;
-
                     if (entry.isIntersecting) {
-                        const playPromise = video.play();
-
-                        if (playPromise !== undefined) {
-                            playPromise.catch(() => {});
-                        }
+                        const p = video.play();
+                        if (p !== undefined) p.catch(() => {});
                     } else {
                         video.pause();
                     }
                 });
             },
-            {
-                threshold: 0.22
-            }
+            { threshold: 0.2 }
         );
-
-        videos.forEach((video) => {
-            videoObserver.observe(video);
-        });
+        videos.forEach((video) => videoObserver.observe(video));
     }
 
     /* =====================================================
-       SMOOTH SCROLL OFFSET
-       Ajusta el scroll para que la navbar fija no tape títulos.
+       SMOOTH SCROLL OFFSET & HERO PARALLAX
     ===================================================== */
-
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (event) => {
             const targetId = anchor.getAttribute("href");
-
             if (!targetId || targetId === "#") return;
-
             const targetElement = document.querySelector(targetId);
-
             if (!targetElement) return;
 
             event.preventDefault();
-
             const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
             const targetPosition =
                 targetElement.getBoundingClientRect().top + window.scrollY - headerHeight + 2;
-
-            window.scrollTo({
-                top: targetPosition,
-                behavior: "smooth"
-            });
+            window.scrollTo({ top: targetPosition, behavior: "smooth" });
         });
     });
-
-    /* =====================================================
-       PARALLAX SUAVE DEL HERO
-    ===================================================== */
 
     const heroVideo = document.querySelector(".hero__video");
     const heroContent = document.querySelector(".hero__content");
-
-    const updateHeroParallax = () => {
-        const scrollY = window.scrollY;
-
-        if (heroVideo) {
-            heroVideo.style.transform = `translateY(${scrollY * 0.16}px) scale(1.04)`;
-        }
-
-        if (heroContent) {
-            heroContent.style.transform = `translateY(${scrollY * -0.045}px)`;
-        }
-    };
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY < window.innerHeight) {
-            updateHeroParallax();
-        }
-    });
-
-    /* =====================================================
-       IMAGE ERROR FALLBACK
-       Si falta una imagen, evita que se vea roto.
-    ===================================================== */
-
-    const images = document.querySelectorAll("img");
-
-    images.forEach((image) => {
-        image.addEventListener("error", () => {
-            image.style.opacity = "0.12";
-            image.style.filter = "grayscale(1)";
-            image.style.background =
-                "linear-gradient(135deg, rgba(95,75,139,0.35), rgba(13,11,20,0.95))";
-
-            const parent = image.parentElement;
-
-            if (parent && !parent.querySelector(".missing-media-label")) {
-                const label = document.createElement("span");
-
-                label.className = "missing-media-label";
-                label.textContent = "Add media";
-
-                label.style.position = "absolute";
-                label.style.left = "50%";
-                label.style.top = "50%";
-                label.style.transform = "translate(-50%, -50%)";
-                label.style.zIndex = "5";
-                label.style.padding = "8px 12px";
-                label.style.borderRadius = "999px";
-                label.style.background = "rgba(13, 11, 20, 0.72)";
-                label.style.border = "1px solid rgba(252, 250, 250, 0.14)";
-                label.style.backdropFilter = "blur(12px)";
-                label.style.color = "#FCFAFA";
-                label.style.fontSize = "0.72rem";
-                label.style.fontWeight = "800";
-                label.style.letterSpacing = "0.12em";
-                label.style.textTransform = "uppercase";
-                label.style.pointerEvents = "none";
-
-                parent.style.position = "relative";
-                parent.appendChild(label);
-            }
+    if (heroVideo || heroContent) {
+        window.addEventListener("scroll", () => {
+            const scrollY = window.scrollY;
+            if (scrollY >= window.innerHeight) return;
+            if (heroVideo) heroVideo.style.transform = `translateY(${scrollY * 0.16}px) scale(1.04)`;
+            if (heroContent) heroContent.style.transform = `translateY(${scrollY * -0.045}px)`;
         });
-    });
-
-    /* =====================================================
-       VIDEO ERROR FALLBACK
-       Si falta un video, muestra un aviso elegante.
-    ===================================================== */
-
-    videos.forEach((video) => {
-        video.addEventListener("error", () => {
-            const parent = video.parentElement;
-
-            if (parent && !parent.querySelector(".missing-media-label")) {
-                const label = document.createElement("span");
-
-                label.className = "missing-media-label";
-                label.textContent = "Add video";
-
-                label.style.position = "absolute";
-                label.style.left = "50%";
-                label.style.top = "50%";
-                label.style.transform = "translate(-50%, -50%)";
-                label.style.zIndex = "5";
-                label.style.padding = "8px 12px";
-                label.style.borderRadius = "999px";
-                label.style.background = "rgba(13, 11, 20, 0.72)";
-                label.style.border = "1px solid rgba(252, 250, 250, 0.14)";
-                label.style.backdropFilter = "blur(12px)";
-                label.style.color = "#FCFAFA";
-                label.style.fontSize = "0.72rem";
-                label.style.fontWeight = "800";
-                label.style.letterSpacing = "0.12em";
-                label.style.textTransform = "uppercase";
-                label.style.pointerEvents = "none";
-
-                parent.style.position = "relative";
-                parent.appendChild(label);
-            }
-        });
-    });
+    }
 });
