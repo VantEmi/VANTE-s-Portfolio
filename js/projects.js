@@ -324,110 +324,78 @@ window.VANTE_PROJECTS = {
     },
 
     /* ================= VIDEOGRAFÍA ================= */
-    "video-music-01": {
+    "video-testimony": {
         discipline: "videography",
         category: "production",
-        categoryLabel: "Production",
-        categoryLabelEs: "Producción",
-        title: "Music Video Project",
-        titleEs: "Proyecto de Videoclip",
-        year: "2026",
+        categoryLabel: "Production • Short Film",
+        categoryLabelEs: "Producción • Cortometraje",
+        title: "El Testimonio",
+        titleEs: "El Testimonio",
+        year: "2024",
         role: "Director, Cinematographer & Editor",
-        roleEs: "Director, Fotografía y Editor",
-        cover: "videography/music-videos/cover.jpg",
-        previewVideo: "videography/music-videos/preview.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Music Video on YouTube",
-        fullVideoLabelEs: "Ver Videoclip Completo en YouTube",
-        description: "A rhythm-driven visual piece directed, filmed and graded to amplify mood, performance and musical identity.",
-        descriptionEs: "Pieza visual guiada por el ritmo, dirigida, filmada y colorizada para potenciar la identidad musical.",
+        roleEs: "Dirección, Fotografía y Edición",
+        cover: "videography/testimony/cover.jpg",
+        previewVideo: "videography/testimony/preview.mp4",
+        fullVideoUrl: "https://www.youtube.com/watch?v=TAIVT1uZbE8",
+        fullVideoLabel: "Watch Full Short Film on YouTube",
+        fullVideoLabelEs: "Ver Cortometraje Completo en YouTube",
+        description: "A 22-minute crime and suspense short film following a tense police investigation, conflicting testimonies, and a conspiracy behind a campus murder.",
+        descriptionEs: "Cortometraje de suspenso policial de 22 minutos que sigue una tensa investigación, testimonios contradictorios y una conspiración detrás de un crimen.",
         specs: [
-            { label: "Type", value: "Full Production" },
-            { label: "Editing & Color", value: "DaVinci Resolve" },
-            { label: "VFX / Motion", value: "After Effects" }
+            { label: "Type", value: "Full Production / Short Film" },
+            { label: "Runtime", value: "22 min" },
+            { label: "Post-Production", value: "DaVinci Resolve" }
         ],
-        gallery: [],
+        gallery: [
+            "videography/testimony/gallery-01.jpg",
+            "videography/testimony/gallery-02.jpg",
+            "videography/testimony/gallery-03.jpg",
+            "videography/testimony/gallery-04.jpg",
+            "videography/testimony/gallery-05.jpg",
+            "videography/testimony/gallery-06.jpg",
+            "videography/testimony/gallery-07.jpg",
+            "videography/testimony/gallery-08.jpg"
+        ],
         bts: [
-            { src: "videography/music-videos/bts-01.jpg", caption: "On-set lighting and camera blocking", captionEs: "Iluminación en set y bloqueo de cámara" }
+            { src: "videography/testimony/bts-01.jpg", caption: "Title sequence & direction credits", captionEs: "Secuencia de títulos y créditos de dirección" },
+            { src: "videography/testimony/bts-02.jpg", caption: "Memento Mori Producciones identity", captionEs: "Identidad de Memento Mori Producciones" },
+            { src: "videography/testimony/bts-03.jpg", caption: "On-set clapperboard & corridor blocking", captionEs: "Claqueta en set y bloqueo en pasillo" }
         ]
     },
 
-    "video-short-01": {
+    "video-wrecked": {
         discipline: "videography",
         category: "production",
-        categoryLabel: "Production",
-        categoryLabelEs: "Producción",
-        title: "Narrative Short Film",
-        titleEs: "Cortometraje Narrativo",
-        year: "2026",
-        role: "Director of Photography & Production",
-        roleEs: "Dirección de Fotografía y Producción",
-        cover: "videography/short-films/cover.jpg",
-        previewVideo: "videography/short-films/preview.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Short Film",
-        fullVideoLabelEs: "Ver Cortometraje Completo",
-        description: "Compact visual narrative exploring silence, pacing, atmospheric framing and emotional tension.",
-        descriptionEs: "Narrativa visual compacta que explora el silencio, el ritmo, el encuadre atmosférico y la tensión emocional.",
+        categoryLabel: "Production • Music Video Cover",
+        categoryLabelEs: "Producción • Video Musical (Cover)",
+        title: "Wrecked — Imagine Dragons (Cover)",
+        titleEs: "Wrecked — Imagine Dragons (Cover)",
+        year: "2024",
+        role: "Director, Cinematographer & Editor",
+        roleEs: "Dirección, Fotografía y Edición",
+        cover: "videography/wrecked/cover.jpg",
+        previewVideo: "videography/wrecked/preview.mp4",
+        fullVideoUrl: "https://www.youtube.com/watch?v=4adqfVkDQCI",
+        fullVideoLabel: "Watch Full Music Video Cover on YouTube",
+        fullVideoLabelEs: "Ver Video Musical (Cover) en YouTube",
+        description: "An atmospheric music video cover of Imagine Dragons' 'Wrecked', crafted around dusk lighting, silhouettes, solitude and emotional visual pacing.",
+        descriptionEs: "Video musical cover de 'Wrecked' de Imagine Dragons, construido con iluminación de atardecer, siluetas, soledad y ritmo visual emotivo.",
         specs: [
-            { label: "Type", value: "Full Production" },
-            { label: "Software", value: "DaVinci Resolve" }
+            { label: "Type", value: "Music Video Cover (Unofficial)" },
+            { label: "Runtime", value: "3 min" },
+            { label: "Post-Production", value: "DaVinci Resolve" }
         ],
-        gallery: [],
-        bts: []
-    },
-
-    "video-edit-01": {
-        discipline: "videography",
-        category: "editing",
-        categoryLabel: "Video Editing",
-        categoryLabelEs: "Edición de Video",
-        title: "Commercial Edit & Color",
-        titleEs: "Edición Comercial y Color",
-        year: "2026",
-        role: "Lead Video Editor & Colorist",
-        roleEs: "Editor Principal y Colorista",
-        cover: "videography/editing/commercial-cover.jpg",
-        previewVideo: "videography/editing/commercial-preview.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Commercial",
-        fullVideoLabelEs: "Ver Comercial Completo",
-        description: "Fast-paced commercial edit focused on rhythm, sound design, clean typography and cinematic color grading.",
-        descriptionEs: "Edición comercial dinámica enfocada en ritmo, diseño sonoro, tipografía limpia y corrección de color cinematográfica.",
-        specs: [
-            { label: "Type", value: "Post-Production / Editing" },
-            { label: "Software", value: "DaVinci Resolve & After Effects" },
-            { label: "Deliverables", value: "16:9 Master + 9:16 Social Cuts" }
+        gallery: [
+            "videography/wrecked/gallery-01.jpg",
+            "videography/wrecked/gallery-02.jpg",
+            "videography/wrecked/gallery-03.jpg",
+            "videography/wrecked/gallery-04.jpg",
+            "videography/wrecked/gallery-05.jpg"
         ],
-        gallery: [],
         bts: [
-            { src: "videography/editing/timeline-01.jpg", caption: "DaVinci Resolve timeline & color node tree", captionEs: "Línea de tiempo y nodos de color en DaVinci Resolve" }
+            { src: "videography/wrecked/bts-01.jpg", caption: "Production slate & camera notes", captionEs: "Claqueta de producción y notas de cámara" },
+            { src: "videography/wrecked/bts-02.jpg", caption: "Golden hour & dusk location scouting", captionEs: "Iluminación natural y locación al atardecer" }
         ]
-    },
-
-    "video-edit-02": {
-        discipline: "videography",
-        category: "editing",
-        categoryLabel: "Video Editing",
-        categoryLabelEs: "Edición de Video",
-        title: "YouTube / Content Editing",
-        titleEs: "Edición para YouTube y Contenido",
-        year: "2026",
-        role: "Video Editor",
-        roleEs: "Editor de Video",
-        cover: "videography/editing/content-cover.jpg",
-        previewVideo: "videography/editing/content-preview.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Video on YouTube",
-        fullVideoLabelEs: "Ver Video Completo en YouTube",
-        description: "Dynamic long-form and short-form editing built around retention, pacing, custom subtitles and motion graphics.",
-        descriptionEs: "Edición dinámica para formato largo y corto enfocada en retención, ritmo, subtítulos personalizados y motion graphics.",
-        specs: [
-            { label: "Type", value: "Post-Production / Editing" },
-            { label: "Software", value: "DaVinci Resolve" }
-        ],
-        gallery: [],
-        bts: []
     },
 
     /* ================= ANIMACIÓN & 3D ================= */
