@@ -1,11 +1,6 @@
 /* =========================================================
    VANTE PORTFOLIO — js/projects.js (Bilingüe EN / ES)
-   AQUÍ GESTIONAS TODOS TUS PROYECTOS.
-   
-   NOTA SOBRE IDIOMAS:
-   Los campos que terminan en "Es" (titleEs, roleEs, descriptionEs, etc.)
-   se muestran cuando el usuario activa el idioma Español.
-   Si omites un campo "Es", se mostrará automáticamente la versión en inglés.
+   Actualizado con todas tus sesiones reales de fotografía.
 ========================================================= */
 
 window.VANTE_PROJECTS = {
@@ -16,28 +11,86 @@ window.VANTE_PROJECTS = {
         category: "portraits",
         categoryLabel: "Portraits",
         categoryLabelEs: "Retratos",
-        title: "Studio Portrait Series",
-        titleEs: "Serie de Retratos en Estudio",
+        title: "Urban Editorial",
+        titleEs: "Editorial Urbano",
         year: "2026",
         role: "Lead Photographer & Retoucher",
         roleEs: "Fotógrafo Principal y Retocador",
-        cover: "photography/portraits/portrait-01.jpg",
-        description: "Intimate studio portrait session exploring natural expression, dramatic contrast and soft directional lighting.",
-        descriptionEs: "Sesión íntima de retrato en estudio explorando expresión natural, contraste dramático e iluminación direccional suave.",
+        cover: "photography/portraits/editorial-01.jpg",
+        description: "Outdoor editorial portrait session exploring natural light, urban textures, moody tones and authentic expression.",
+        descriptionEs: "Sesión de retrato editorial en exterior explorando luz natural, texturas urbanas, tonos atmosféricos y expresión auténtica.",
         specs: [
             { label: "Camera", value: "Canon EOS 700D" },
-            { label: "Lighting", value: "Off-camera Flash & Reflector" },
+            { label: "Style", value: "Outdoor Editorial" },
             { label: "Software", value: "Lightroom & Photoshop" }
         ],
         gallery: [
-            "photography/portraits/portrait-01.jpg",
-            "photography/portraits/portrait-02.jpg",
-            "photography/portraits/portrait-03.jpg"
+            "photography/portraits/editorial-01.jpg",
+            "photography/portraits/editorial-02.jpg",
+            "photography/portraits/editorial-03.jpg",
+            "photography/portraits/editorial-04.jpg",
+            "photography/portraits/editorial-05.jpg"
         ],
-        bts: [
-            { src: "photography/portraits/bts-01.jpg", caption: "Studio lighting setup & backdrop positioning", captionEs: "Esquema de iluminación y montaje de fondo en estudio" },
-            { src: "photography/portraits/bts-02.jpg", caption: "Behind the scenes during model direction", captionEs: "Detrás de cámaras durante la dirección de modelos" }
-        ]
+        bts: []
+    },
+
+    "photo-portraits-02": {
+        discipline: "photography",
+        category: "portraits",
+        categoryLabel: "Portraits",
+        categoryLabelEs: "Retratos",
+        title: "Studio Silhouettes",
+        titleEs: "Siluetas en Estudio",
+        year: "2026",
+        role: "Studio Photographer & Retoucher",
+        roleEs: "Fotógrafo de Estudio y Retocador",
+        cover: "photography/portraits/silhouettes-01.jpg",
+        description: "Minimalist high-contrast studio session focused on form, movement, posture and dramatic backlighting.",
+        descriptionEs: "Sesión minimalista de alto contraste en estudio enfocada en forma, movimiento, postura y contraluz dramático.",
+        specs: [
+            { label: "Camera", value: "Canon EOS 700D" },
+            { label: "Lighting", value: "High-Key Backlight Studio" },
+            { label: "Software", value: "Lightroom & Photoshop" }
+        ],
+        gallery: [
+            "photography/portraits/silhouettes-01.jpg",
+            "photography/portraits/silhouettes-02.jpg",
+            "photography/portraits/silhouettes-03.jpg",
+            "photography/portraits/silhouettes-04.jpg",
+            "photography/portraits/silhouettes-05.jpg"
+        ],
+        bts: []
+    },
+
+    "photo-portraits-03": {
+        discipline: "photography",
+        category: "portraits",
+        categoryLabel: "Portraits",
+        categoryLabelEs: "Retratos",
+        title: "Street & Shadow",
+        titleEs: "Calle y Sombra",
+        year: "2026",
+        role: "Portrait Photographer",
+        roleEs: "Fotógrafo de Retrato",
+        cover: "photography/portraits/street-01.jpg",
+        description: "Expressive urban portraits playing with silhouettes, framing, monochrome contrast and architectural lines.",
+        descriptionEs: "Retratos urbanos expresivos jugando con siluetas, encuadres cerrados, contraste monocromático y líneas arquitectónicas.",
+        specs: [
+            { label: "Camera", value: "Canon EOS 700D" },
+            { label: "Style", value: "Street & Environmental Portrait" },
+            { label: "Software", value: "Adobe Lightroom" }
+        ],
+        gallery: [
+            "photography/portraits/street-01.jpg",
+            "photography/portraits/street-02.jpg",
+            "photography/portraits/street-03.jpg",
+            "photography/portraits/street-04.jpg",
+            "photography/portraits/street-05.jpg",
+            "photography/portraits/street-06.jpg",
+            "photography/portraits/street-07.jpg",
+            "photography/portraits/street-08.jpg"
+        ],
+        bts: []
     },
 
     "photo-concerts-01": {
@@ -51,8 +104,8 @@ window.VANTE_PROJECTS = {
         role: "Concert Photographer",
         roleEs: "Fotógrafo de Conciertos",
         cover: "photography/concerts/concert-01.jpg",
-        description: "High-energy live music coverage capturing stage atmosphere, haze, silhouettes and raw performance moments.",
-        descriptionEs: "Cobertura de música en vivo capturando atmósfera escénica, humo, siluetas y momentos de energía pura.",
+        description: "High-energy live music coverage capturing stage atmosphere, spotlights, silhouettes and raw performance moments.",
+        descriptionEs: "Cobertura de música en vivo capturando atmósfera escénica, haces de luz, siluetas y momentos de energía pura.",
         specs: [
             { label: "Style", value: "Live Event / Low Light" },
             { label: "Software", value: "Adobe Lightroom" }
@@ -70,22 +123,56 @@ window.VANTE_PROJECTS = {
         category: "wildlife",
         categoryLabel: "Wildlife",
         categoryLabelEs: "Fauna Silvestre",
-        title: "Urban & Forest Fauna",
-        titleEs: "Fauna Urbana y de Bosque",
+        title: "Mammals & Reptiles",
+        titleEs: "Mamíferos y Reptiles",
         year: "2026",
         role: "Wildlife Photographer",
         roleEs: "Fotógrafo de Fauna Silvestre",
-        cover: "photography/wildlife/wildlife-01.jpg",
-        description: "Field photography documenting local birds, reptiles and mammals in natural light with a conservation-focused approach.",
-        descriptionEs: "Fotografía de campo documentando aves, reptiles y mamíferos locales con luz natural y enfoque de conservación.",
+        cover: "photography/wildlife/wildlife-0.jpg",
+        description: "Close encounters with mammals and reptiles, focusing on natural behavior, texture and dramatic natural lighting.",
+        descriptionEs: "Encuentros cercanos con mamíferos y reptiles, enfocados en comportamiento natural, textura e iluminación dramática.",
         specs: [
-            { label: "Focus", value: "Natural Light & Fieldwork" },
+            { label: "Focus", value: "Wildlife & Conservation Storytelling" },
             { label: "Software", value: "Adobe Lightroom" }
         ],
         gallery: [
-            "photography/wildlife/wildlife-01.jpg",
+            "photography/wildlife/wildlife-0.jpg",
             "photography/wildlife/wildlife-02.jpg",
-            "photography/wildlife/wildlife-03.jpg"
+            "photography/wildlife/wildlife-03.jpg",
+            "photography/wildlife/wildlife-04.jpeg",
+            "photography/wildlife/wildlife-05.jpg",
+            "photography/wildlife/wildlife-06.jpeg",
+            "photography/wildlife/wildlife-07.jpeg"
+        ],
+        bts: []
+    },
+
+    "photo-wildlife-02": {
+        discipline: "photography",
+        category: "wildlife",
+        categoryLabel: "Wildlife",
+        categoryLabelEs: "Fauna Silvestre",
+        title: "Avian Studies",
+        titleEs: "Estudios de Aves",
+        year: "2026",
+        role: "Wildlife Photographer",
+        roleEs: "Fotógrafo de Fauna Silvestre",
+        cover: "photography/wildlife/wildlife-bird-03.jpg",
+        description: "Color, plumage and movement in avian photography—ranging from vibrant macaws and flamingos to quiet monochrome nests.",
+        descriptionEs: "Color, plumaje y movimiento en fotografía de aves—desde guacamayas y flamencos vibrantes hasta nidos en blanco y negro.",
+        specs: [
+            { label: "Focus", value: "Birds & Natural Light" },
+            { label: "Software", value: "Adobe Lightroom" }
+        ],
+        gallery: [
+            "photography/wildlife/wildlife-bird-03.jpg",
+            "photography/wildlife/wildlife-bird-02.jpeg",
+            "photography/wildlife/wildlife-bird-04.jpg",
+            "photography/wildlife/wildlife-bird-05.jpeg",
+            "photography/wildlife/wildlife-bird-01.jpeg",
+            "photography/wildlife/wildlife-bird-06.jpeg",
+            "photography/wildlife/wildlife-bird-07.jpg",
+            "photography/wildlife/wildlife-bird-08.JPG"
         ],
         bts: []
     },
@@ -95,22 +182,26 @@ window.VANTE_PROJECTS = {
         category: "sports",
         categoryLabel: "Sports",
         categoryLabelEs: "Deportes",
-        title: "Sports & Action",
-        titleEs: "Deportes y Acción",
+        title: "Court & Motion",
+        titleEs: "Cancha y Movimiento",
         year: "2026",
         role: "Sports Photographer",
         roleEs: "Fotógrafo Deportivo",
         cover: "photography/sports/sports-01.jpg",
-        description: "Dynamic sports photography capturing focus, motion, precision and high-speed action.",
-        descriptionEs: "Fotografía deportiva dinámica capturando concentración, movimiento, precisión y acción a alta velocidad.",
+        description: "Dynamic indoor volleyball coverage capturing mid-air blocks, fast-shutter action, motion blur and team energy.",
+        descriptionEs: "Cobertura dinámica de voleibol capturando bloqueos en el aire, acción a alta velocidad, barridos de movimiento y energía de equipo.",
         specs: [
-            { label: "Focus", value: "Action & Fast Shutter" },
+            { label: "Focus", value: "Action, Fast Shutter & Motion Blur" },
             { label: "Software", value: "Adobe Lightroom" }
         ],
         gallery: [
             "photography/sports/sports-01.jpg",
             "photography/sports/sports-02.jpg",
-            "photography/sports/sports-03.jpg"
+            "photography/sports/sports-03.jpg",
+            "photography/sports/sports-04.jpg",
+            "photography/sports/sports-05.jpg",
+            "photography/sports/sports-06.jpg",
+            "photography/sports/sports-07.jpg"
         ],
         bts: []
     },
@@ -120,22 +211,29 @@ window.VANTE_PROJECTS = {
         category: "products",
         categoryLabel: "Products",
         categoryLabelEs: "Producto",
-        title: "Commercial Product Study",
-        titleEs: "Estudio Comercial de Producto",
+        title: "Artisan Glass & Jewelry",
+        titleEs: "Vidrio Artesanal y Joyería",
         year: "2026",
-        role: "Product Photographer & Compositor",
-        roleEs: "Fotógrafo de Producto y Compositor",
-        cover: "photography/products/product-01.jpg",
-        description: "Clean, controlled product photography crafted with custom cyclorama setups, reflections and studio lighting.",
-        descriptionEs: "Fotografía de producto limpia y controlada realizada con ciclorama personalizado, reflejos e iluminación de estudio.",
+        role: "Product Photographer",
+        roleEs: "Fotógrafo de Producto",
+        cover: "photography/products/products-artisan-01.jpg",
+        description: "Detailed commercial product photography highlighting handcrafted glass figures, wirework, reflections and fine jewelry.",
+        descriptionEs: "Fotografía comercial de producto resaltando figuras de vidrio artesanal, alambre, reflejos y joyería hecha a mano.",
         specs: [
-            { label: "Setup", value: "Portable Backdrop & Continuous Light" },
+            { label: "Focus", value: "Macro Details & Controlled Lighting" },
             { label: "Software", value: "Lightroom & Photoshop" }
         ],
         gallery: [
-            "photography/products/product-01.jpg",
-            "photography/products/product-02.jpg",
-            "photography/products/product-03.jpg"
+            "photography/products/products-artisan-01.jpg",
+            "photography/products/products-artisan-02.jpg",
+            "photography/products/products-artisan-03.jpg",
+            "photography/products/products-artisan-04.jpg",
+            "photography/products/products-artisan-05.jpg",
+            "photography/products/products-artisan-06.jpg",
+            "photography/products/products-artisan-07.jpg",
+            "photography/products/products-artisan-08.jpg",
+            "photography/products/products-artisan-09.jpg",
+            "photography/products/products-artisan-10.jpg"
         ],
         bts: []
     },
@@ -145,22 +243,49 @@ window.VANTE_PROJECTS = {
         category: "cinematic",
         categoryLabel: "Cinematic",
         categoryLabelEs: "Cinematográfico",
-        title: "Light Studies",
-        titleEs: "Estudios de Luz",
+        title: "Ghost Story",
+        titleEs: "Historia de Fantasma",
+        year: "2026",
+        role: "Photographer & Visual Storyteller",
+        roleEs: "Fotógrafo y Narrador Visual",
+        cover: "photography/cinematic/cinematic-ghost-01.jpg",
+        description: "A narrative cinematic series using long exposure, motion blur and eerie corridors to craft film-like suspense.",
+        descriptionEs: "Serie narrativa cinematográfica usando larga exposición, desenfoque de movimiento y pasillos inquietantes con estética de cine.",
+        specs: [
+            { label: "Technique", value: "Long Exposure & Motion Blur" },
+            { label: "Software", value: "Lightroom & Photoshop" }
+        ],
+        gallery: [
+            "photography/cinematic/cinematic-ghost-01.jpg",
+            "photography/cinematic/cinematic-ghost-02.jpg",
+            "photography/cinematic/cinematic-ghost-03.jpg",
+            "photography/cinematic/cinematic-ghost-04.jpg"
+        ],
+        bts: []
+    },
+
+    "photo-cinematic-02": {
+        discipline: "photography",
+        category: "cinematic",
+        categoryLabel: "Cinematic",
+        categoryLabelEs: "Cinematográfico",
+        title: "Night & Atmosphere",
+        titleEs: "Noche y Atmósfera",
         year: "2026",
         role: "Photographer & Colorist",
         roleEs: "Fotógrafo y Colorista",
-        cover: "photography/cinematic/cinematic-01.jpg",
-        description: "Still frames shaped by moody shadows, color contrast and cinematic aspect ratios inspired by film.",
-        descriptionEs: "Fotogramas moldeados por sombras profundas, contraste de color y encuadres inspirados en el cine.",
+        cover: "photography/cinematic/cinematic-night-01.jpg",
+        description: "Moody still frames shaped by night lights, broken glass reflections, deep shadows and cinematic color contrast.",
+        descriptionEs: "Fotogramas atmosféricos moldeados por luces nocturnas, reflejos en vidrio roto, sombras profundas y contraste cinematográfico.",
         specs: [
             { label: "Grading", value: "Cinematic Color Curves" },
             { label: "Software", value: "Lightroom & Photoshop" }
         ],
         gallery: [
-            "photography/cinematic/cinematic-01.jpg",
-            "photography/cinematic/cinematic-02.jpg",
-            "photography/cinematic/cinematic-03.jpg"
+            "photography/cinematic/cinematic-night-01.jpg",
+            "photography/cinematic/cinematic-night-02.jpg",
+            "photography/cinematic/cinematic-night-03.jpg",
+            "photography/cinematic/cinematic-night-04.jpg"
         ],
         bts: []
     },
@@ -170,21 +295,30 @@ window.VANTE_PROJECTS = {
         category: "miscellaneous",
         categoryLabel: "Misc",
         categoryLabelEs: "Otros",
-        title: "Visual Diary",
-        titleEs: "Diario Visual",
+        title: "Architecture & Museum Studies",
+        titleEs: "Arquitectura y Museos",
         year: "2026",
         role: "Photographer",
         roleEs: "Fotógrafo",
         cover: "photography/miscellaneous/misc-01.jpg",
-        description: "Experimental shots, architecture and everyday textures exploring composition and light.",
-        descriptionEs: "Tomas experimentales, arquitectura y texturas cotidianas explorando composición y luz.",
+        description: "Urban geometry, historical facades, sculptures and museum artifacts exploring light, scale and composition.",
+        descriptionEs: "Geometría urbana, fachadas históricas, esculturas y piezas de museo explorando luz, escala y composición.",
         specs: [
+            { label: "Focus", value: "Architecture & Fine Art Details" },
             { label: "Software", value: "Adobe Lightroom" }
         ],
         gallery: [
             "photography/miscellaneous/misc-01.jpg",
             "photography/miscellaneous/misc-02.jpg",
-            "photography/miscellaneous/misc-03.jpg"
+            "photography/miscellaneous/misc-03.jpg",
+            "photography/miscellaneous/misc-04.jpg",
+            "photography/miscellaneous/misc-05.jpg",
+            "photography/miscellaneous/misc-06.jpg",
+            "photography/miscellaneous/misc-07.jpg",
+            "photography/miscellaneous/misc-08.jpg",
+            "photography/miscellaneous/misc-09.jpg",
+            "photography/miscellaneous/misc-10.jpg",
+            "photography/miscellaneous/misc-11.jpg"
         ],
         bts: []
     },
