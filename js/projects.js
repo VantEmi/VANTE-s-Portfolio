@@ -431,92 +431,75 @@ window.VANTE_PROJECTS = {
     },
 
     /* ================= ANIMACIÓN & 3D ================= */
-    "anim-hospital": {
+    "anim-black-hole": {
         discipline: "animation",
         category: "3d",
         categoryLabel: "Animation & 3D",
         categoryLabelEs: "Animación y 3D",
-        title: "Hospital Corridor",
-        titleEs: "Pasillo de Hospital",
+        title: "Black Hole Simulation",
+        titleEs: "Simulación de Agujero Negro",
         year: "2026",
-        role: "3D Environment, Lighting & Animation",
-        roleEs: "Entorno 3D, Iluminación y Animación",
-        cover: "animation/project-01/cover.jpg",
-        previewVideo: "animation/project-01/showcase.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Sequence",
-        fullVideoLabelEs: "Ver Secuencia Completa",
-        description: "A dark corridor sequence focused on cinematic lighting, horror atmosphere, flickering emergency lights and environmental tension.",
-        descriptionEs: "Secuencia de pasillo oscuro enfocada en iluminación cinematográfica, atmósfera de terror, luces de emergencia parpadeantes y tensión ambiental.",
+        role: "3D Artist, Shader & Compositing",
+        roleEs: "Artista 3D, Shaders y Composición",
+        cover: "animation/black_hole/cover.jpg",
+        previewVideo: "animation/black_hole/preview.mp4",
+        fullVideoUrl: "",
+        fullVideoLabel: "Watch Full Sequence on YouTube",
+        fullVideoLabelEs: "Ver Secuencia Completa en YouTube",
+        description: "Procedural black hole and accretion disk built in Blender using custom shader nodes, gravitational lensing effects and volumetric lighting.",
+        descriptionEs: "Agujero negro y disco de acreción procedural creados en Blender mediante nodos de shader personalizados, lente gravitacional e iluminación volumétrica.",
         specs: [
             { label: "3D Software", value: "Blender" },
-            { label: "Focus", value: "Lighting, Environment & Camera" },
-            { label: "Post", value: "DaVinci Resolve" }
+            { label: "Focus", value: "Procedural Shaders & Volumetrics" },
+            { label: "Deliverables", value: "Animation Loop & Stills" }
         ],
         gallery: [
-            "animation/project-01/image-01.jpg",
-            "animation/project-01/image-02.jpg",
-            "animation/project-01/image-03.jpg"
+            "animation/black_hole/render-01.jpg",
+            "animation/black_hole/render-02.jpg"
         ],
         bts: [
-            { src: "animation/project-01/bts-wireframe.jpg", caption: "Viewport wireframe & lighting pass", captionEs: "Wireframe en viewport y pase de iluminación" }
+            { src: "animation/black_hole/bts-01.png", caption: "Viewport wireframe & camera framing", captionEs: "Wireframe en viewport y encuadre de cámara" },
+            { src: "animation/black_hole/bts-02.png", caption: "Procedural shader node tree", captionEs: "Árbol de nodos de shader procedural" },
+            { src: "animation/black_hole/bts-03.png", caption: "Lighting & compositing node setup", captionEs: "Configuración de iluminación y composición" }
         ]
     },
 
-    "anim-shattered-veil": {
+    "anim-monster": {
         discipline: "animation",
         category: "3d",
-        categoryLabel: "Worldbuilding",
-        categoryLabelEs: "Construcción de Mundo",
-        title: "Shattered Veil",
-        titleEs: "Shattered Veil",
+        categoryLabel: "3D Product Commercial",
+        categoryLabelEs: "Comercial de Producto 3D",
+        title: "Monster Zero Ultra — 3D Ad",
+        titleEs: "Monster Zero Ultra — Comercial 3D",
         year: "2026",
-        role: "Concept Artist & 3D Worldbuilder",
-        roleEs: "Arte Conceptual y Entornos 3D",
-        cover: "animation/project-02/cover.jpg",
-        previewVideo: "animation/project-02/showcase.mp4",
-        fullVideoUrl: "https://www.youtube.com/watch?v=TU_ID_AQUI",
-        fullVideoLabel: "Watch Full Breakdown",
-        fullVideoLabelEs: "Ver Breakdown Completo",
-        description: "Visual exploration for a dark fantasy post-apocalyptic world combining ritual magic, corrupted lifeforms and worn futuristic structures.",
-        descriptionEs: "Exploración visual para un mundo postapocalíptico de fantasía oscura que combina magia ritual, formas de vida corruptas y estructuras futuristas desgastadas.",
-        specs: [
-            { label: "Tools", value: "Blender & Photoshop" },
-            { label: "Focus", value: "Worldbuilding & 3D Blocking" }
-        ],
-        gallery: [
-            "animation/project-02/image-01.jpg",
-            "animation/project-02/image-02.jpg",
-            "animation/project-02/image-03.jpg"
-        ],
-        bts: []
-    },
-
-    "anim-creature": {
-        discipline: "animation",
-        category: "3d",
-        categoryLabel: "Character / Creature",
-        categoryLabelEs: "Personaje / Criatura",
-        title: "Creature Study",
-        titleEs: "Estudio de Criatura",
-        year: "2026",
-        role: "3D Animator & Lookdev",
-        roleEs: "Animador 3D y Lookdev",
-        cover: "animation/project-03/cover.jpg",
-        previewVideo: "animation/project-03/showcase.mp4",
+        role: "3D Modeling, Lookdev & Animation",
+        roleEs: "Modelado 3D, Lookdev y Animación",
+        cover: "animation/monster/cover.jpg",
+        previewVideo: "animation/monster/preview.mp4",
         fullVideoUrl: "",
-        fullVideoLabel: "",
-        description: "Character and creature animation study focused on silhouette, physicality, mood and dramatic presentation.",
-        descriptionEs: "Estudio de animación de personajes y criaturas enfocado en silueta, peso físico, atmósfera y presentación dramática.",
+        fullVideoLabel: "Watch Full Commercial on YouTube",
+        fullVideoLabelEs: "Ver Comercial Completo en YouTube",
+        description: "Spec 3D product commercial featuring custom hard-surface can modeling, UV texturing, ocean simulation and arctic environment lighting.",
+        descriptionEs: "Comercial conceptual de producto en 3D con modelado de lata desde cero, texturizado UV, simulación de océano e iluminación de entorno ártico.",
         specs: [
-            { label: "Tools", value: "Blender / Maya" },
-            { label: "Focus", value: "Motion Study & Rendering" }
+            { label: "3D Software", value: "Blender" },
+            { label: "Focus", value: "Product Modeling, UVs & Ocean Sim" },
+            { label: "Post", value: "DaVinci Resolve" }
         ],
         gallery: [
-            "animation/project-03/image-01.jpg",
-            "animation/project-03/image-02.jpg",
-            "animation/project-03/image-03.jpg"
+            "animation/monster/render-01.jpg",
+            "animation/monster/render-02.jpg",
+            "animation/monster/render-03.jpg",
+            "animation/monster/render-04.jpg"
         ],
-        bts: []
+        bts: [
+            { src: "animation/monster/bts-01.jpg", caption: "Can topology & wireframe modeling", captionEs: "Topología y modelado wireframe de la lata" },
+            { src: "animation/monster/bts-02.jpg", caption: "Pull-tab hard-surface detail", captionEs: "Detalle de modelado de la pestaña" },
+            { src: "animation/monster/bts-03.jpg", caption: "Custom UV unwrap & label texture", captionEs: "Despliegue UV y textura de etiqueta" },
+            { src: "animation/monster/bts-04.jpg", caption: "Metallic & condensation shader nodes", captionEs: "Nodos de shader metálico y condensación" },
+            { src: "animation/monster/bts-05.jpg", caption: "Ice environment viewport preview", captionEs: "Vista previa del entorno de hielo" },
+            { src: "animation/monster/bts-06.jpg", caption: "Ocean surface displacement mesh", captionEs: "Malla y desplazamiento de superficie oceánica" },
+            { src: "animation/monster/bts-07.jpg", caption: "Area lighting & studio scene setup", captionEs: "Esquema de luces y montaje de escena" }
+        ]
     }
 };
