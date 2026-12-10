@@ -2414,3 +2414,44 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================================
+   BOTÓN DE IDIOMA EN / ES EN NAVBAR
+========================================================= */
+
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(252, 250, 250, 0.16);
+    background: rgba(252, 250, 250, 0.04);
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.lang-toggle:hover {
+    color: var(--color-white);
+    background: rgba(143, 115, 216, 0.16);
+    border-color: rgba(143, 115, 216, 0.6);
+    transform: translateY(-1px);
+}
+
+.lang-toggle__opt.is-active {
+    color: var(--color-white);
+}
+
+.lang-toggle__sep {
+    opacity: 0.35;
+}

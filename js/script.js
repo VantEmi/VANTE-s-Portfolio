@@ -33,6 +33,56 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentLightboxIndex = 0;
 
     /* =====================================================
+       SISTEMA DE IDIOMA EN / ES CON LOCALSTORAGE
+    ===================================================== */
+    let currentLang = localStorage.getItem("vanteLang") || "en";
+    let currentOpenProjectId = null;
+
+    const getLangText = (key, fallback = "") => {
+        if (window.VANTE_I18N && window.VANTE_I18N[currentLang] && window.VANTE_I18N[currentLang][key]) {
+            return window.VANTE_I18N[currentLang][key];
+        }
+        return fallback;
+    };
+
+    const applyLanguage = (lang) => {
+        currentLang = lang === "es" ? "es" : "en";
+        localStorage.setItem("vanteLang", currentLang);
+        document.documentElement.lang = currentLang;
+
+        if (window.VANTE_I18N && window.VANTE_I18N[currentLang]) {
+            const dict = window.VANTE_I18N[currentLang];
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+
+        const langToggle = document.getElementById("langToggle");
+        if (langToggle) {
+            const enOpt = langToggle.querySelector('[data-lang-opt="en"]');
+            const esOpt = langToggle.querySelector('[data-lang-opt="es"]');
+            if (enOpt) enOpt.classList.toggle("is-active", currentLang === "en");
+            if (esOpt) esOpt.classList.toggle("is-active", currentLang === "es");
+        }
+
+        // Si el modal de proyecto está abierto, lo actualiza al nuevo idioma
+        if (currentOpenProjectId && projectModal && projectModal.classList.contains("is-open")) {
+            openProjectModal(currentOpenProjectId);
+        }
+    };
+
+    const langToggleBtn = document.getElementById("langToggle");
+    if (langToggleBtn) {
+        langToggleBtn.addEventListener("click", () => {
+            applyLanguage(currentLang === "en" ? "es" : "en");
+        });
+    }
+
+
+    /* =====================================================
        CURRENT YEAR
     ===================================================== */
     if (currentYear) {
@@ -40,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================================
-       LOADER (SOLO LA PRIMERA VEZ EN LA SESIÓN)
+       LOADER (SOLO EN INDEX.HTML)
     ===================================================== */
     if (loader) {
         const loaderAlreadyShown = sessionStorage.getItem("vanteLoaderShown");
@@ -330,6 +380,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!projectModal || !projectModalBody || !window.VANTE_PROJECTS) return;
         const project = window.VANTE_PROJECTS[projectId];
         if (!project) return;
+        currentOpenProjectId = projectId;
+        const isEs = currentLang === "es";
+        const pTitle = (isEs && project.titleEs) ? project.titleEs : project.title;
+        const pCat = (isEs && project.categoryLabelEs) ? project.categoryLabelEs : (project.categoryLabel || project.discipline);
+        const pRole = (isEs && project.roleEs) ? project.roleEs : project.role;
+        const pDesc = (isEs && project.descriptionEs) ? project.descriptionEs : (project.description || "");
+        const pFullLabel = (isEs && project.fullVideoLabelEs) ? project.fullVideoLabelEs : (project.fullVideoLabel || getLangText("modal.watchFull", "Watch Full Project"));
 
         // 1. Specs HTML
         const specsHtml = (project.specs && project.specs.length)
@@ -357,7 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const fullLinkBtn = project.fullVideoUrl
                 ? `<div class="project-modal__cta">
                        <a href="${project.fullVideoUrl}" class="button button--primary" target="_blank" rel="noopener noreferrer">
-                           ${project.fullVideoLabel || "Watch Full Project"} &rarr;
+                           ${pFullLabel} &rarr;
                        </a>
                    </div>`
                 : "";
@@ -368,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // 3. Galería de la sesión / renders
         const galleryImages = project.gallery || [];
         const galleryHtml = galleryImages.length
-            ? `<h3 class="project-modal__section-title">Project Gallery</h3>
+            ? `<h3 class="project-modal__section-title">${getLangText("modal.gallery", "Project Gallery")}</h3>
                <div class="project-modal__gallery">
                    ${galleryImages.map((src, idx) => `
                        <button class="project-modal__gallery-btn" data-modal-img-index="${idx}">
@@ -381,14 +438,14 @@ document.addEventListener("DOMContentLoaded", () => {
         // 4. Behind The Scenes / Breakdown
         const btsItems = project.bts || [];
         const btsHtml = btsItems.length
-            ? `<h3 class="project-modal__section-title">Behind The Scenes / Breakdown</h3>
+            ? `<h3 class="project-modal__section-title">${getLangText("modal.bts", "Behind The Scenes / Breakdown")}</h3>
                <div class="project-modal__bts-grid">
                    ${btsItems.map((item, idx) => `
                        <figure class="project-modal__bts-card">
                            <button data-modal-bts-index="${idx}">
                                <img src="${item.src}" alt="Behind the scenes ${idx + 1}" loading="lazy">
                            </button>
-                           ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ""}
+                           ${(isEs && item.captionEs) ? `<figcaption>${item.captionEs}</figcaption>` : (item.caption ? `<figcaption>${item.caption}</figcaption>` : "")}
                        </figure>
                    `).join("")}
                </div>`
@@ -397,15 +454,15 @@ document.addEventListener("DOMContentLoaded", () => {
         projectModalBody.innerHTML = `
             <div class="project-modal__header">
                 <div class="project-modal__meta-top">
-                    <span>${project.categoryLabel || project.discipline}</span>
+                    <span>${pCat}</span>
                     ${project.year ? `<span>• ${project.year}</span>` : ""}
                 </div>
-                <h2 class="project-modal__title">${project.title}</h2>
-                ${project.role ? `<p class="project-modal__role">Role: ${project.role}</p>` : ""}
+                <h2 class="project-modal__title">${pTitle}</h2>
+                ${pRole ? `<p class="project-modal__role">${getLangText("modal.role", "Role")}: ${pRole}</p>` : ""}
             </div>
 
             <div class="project-modal__info">
-                <p class="project-modal__description">${project.description || ""}</p>
+                <p class="project-modal__description">${pDesc}</p>
                 ${specsHtml}
             </div>
 
@@ -521,4 +578,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (heroContent) heroContent.style.transform = `translateY(${scrollY * -0.045}px)`;
         });
     }
+
+    applyLanguage(currentLang);
 });

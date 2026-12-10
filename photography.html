@@ -27,11 +27,18 @@
                 <span></span><span></span>
             </button>
             <ul class="navbar__menu" id="navMenu">
-                <li><a href="photography.html" class="active">Photography</a></li>
-                <li><a href="videography.html">Videography</a></li>
-                <li><a href="animation.html">Animation</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+                <li><a href="photography.html" class="active" data-i18n="nav.photography">Photography</a></li>
+                <li><a href="videography.html" data-i18n="nav.videography">Videography</a></li>
+                <li><a href="animation.html" data-i18n="nav.animation">Animation</a></li>
+                <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta" data-i18n="nav.contact">Contact</a></li>
+                <li>
+                    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                        <span class="lang-toggle__opt is-active" data-lang-opt="en">EN</span>
+                        <span class="lang-toggle__sep">/</span>
+                        <span class="lang-toggle__opt" data-lang-opt="es">ES</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -39,25 +46,23 @@
     <main id="top">
         <section class="page-hero">
             <div class="page-hero__inner reveal">
-                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
-                <p class="section-heading__eyebrow">Light • Emotion • Composition</p>
-                <h1 class="page-hero__title">Photography</h1>
-                <p class="page-hero__text">
-                    Click any session to view the full photo series, camera notes, and behind-the-scenes breakdown.
-                </p>
+                <a href="index.html" class="page-hero__back" data-i18n="common.backHome">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow" data-i18n="photoPage.eyebrow">Light • Emotion • Composition</p>
+                <h1 class="page-hero__title" data-i18n="photoPage.title">Photography</h1>
+                <p class="page-hero__text" data-i18n="photoPage.text">Click any session to view the full photo series, camera notes, and behind-the-scenes breakdown.</p>
             </div>
         </section>
 
         <section class="photography section">
             <div class="filter-bar reveal" aria-label="Photography filters">
-                <button class="filter-button active" data-filter="all">All</button>
-                <button class="filter-button" data-filter="portraits">Portraits</button>
-                <button class="filter-button" data-filter="concerts">Concerts</button>
-                <button class="filter-button" data-filter="wildlife">Wildlife</button>
+                <button class="filter-button active" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="filter-button" data-filter="portraits" data-i18n="filter.portraits">Portraits</button>
+                <button class="filter-button" data-filter="concerts" data-i18n="filter.concerts">Concerts</button>
+                <button class="filter-button" data-filter="wildlife" data-i18n="filter.wildlife">Wildlife</button>
                 <button class="filter-button" data-filter="sports" data-i18n="filter.sports">Sports</button>
-                <button class="filter-button" data-filter="products">Products</button>
-                <button class="filter-button" data-filter="cinematic">Cinematic</button>
-                <button class="filter-button" data-filter="miscellaneous">Misc</button>
+                <button class="filter-button" data-filter="products" data-i18n="filter.products">Products</button>
+                <button class="filter-button" data-filter="cinematic" data-i18n="filter.cinematic">Cinematic</button>
+                <button class="filter-button" data-filter="miscellaneous" data-i18n="filter.misc">Misc</button>
             </div>
 
             <div class="photo-grid">
@@ -86,9 +91,9 @@
                 </button>
 
                 <button class="photo-item reveal" data-category="sports" data-project-id="photo-sports-01">
-                <span class="card-badge">Series</span>
-                <img src="photography/sports/sports-01.jpg" alt="Sports & Action" loading="lazy">
-                <span>Sports &amp; Action</span>
+                    <span class="card-badge">Series</span>
+                    <img src="photography/sports/sports-01.jpg" alt="Sports &amp; Action" loading="lazy">
+                    <span>Sports &amp; Action</span>
                 </button>
 
                 <button class="photo-item reveal" data-category="products" data-project-id="photo-products-01">
@@ -113,11 +118,11 @@
 
         <section class="subpage-cta section">
             <div class="subpage-cta__box reveal">
-                <p class="section-heading__eyebrow">Keep Exploring</p>
-                <h2 class="subpage-cta__title">Want to see work in motion?</h2>
-                <p class="subpage-cta__text">Explore videography and 3D animation projects, or reach out to book a session.</p>
+                <p class="section-heading__eyebrow" data-i18n="photoPage.ctaEyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title" data-i18n="photoPage.ctaTitle">Want to see work in motion?</h2>
+                <p class="subpage-cta__text" data-i18n="photoPage.ctaText">Explore videography and 3D animation projects, or reach out to book a session.</p>
                 <div class="subpage-cta__actions">
-                    <a href="index.html#contact" class="button button--primary">Book a Session</a>
+                    <a href="index.html#contact" class="button button--primary" data-i18n="photoPage.ctaBtn">Book a Session</a>
                     <a href="videography.html" class="button button--ghost">Videography &rarr;</a>
                     <a href="animation.html" class="button button--ghost">Animation &amp; 3D &rarr;</a>
                 </div>
@@ -129,7 +134,7 @@
         <div class="footer__inner">
             <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
             <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
-            <a href="#top" class="footer__top">Back to top</a>
+            <a href="#top" class="footer__top" data-i18n="footer.top">Back to top</a>
         </div>
     </footer>
 
@@ -140,6 +145,7 @@
         <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
     </div>
 
+    <script src="js/i18n.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/script.js"></script>
 </body>

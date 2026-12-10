@@ -42,11 +42,18 @@
             </button>
 
             <ul class="navbar__menu" id="navMenu">
-                <li><a href="photography.html">Photography</a></li>
-                <li><a href="videography.html">Videography</a></li>
-                <li><a href="animation.html">Animation</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact" class="navbar__cta">Contact</a></li>
+                <li><a href="photography.html" data-i18n="nav.photography">Photography</a></li>
+                <li><a href="videography.html" data-i18n="nav.videography">Videography</a></li>
+                <li><a href="animation.html" data-i18n="nav.animation">Animation</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#contact" class="navbar__cta" data-i18n="nav.contact">Contact</a></li>
+                <li>
+                    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                        <span class="lang-toggle__opt is-active" data-lang-opt="en">EN</span>
+                        <span class="lang-toggle__sep">/</span>
+                        <span class="lang-toggle__opt" data-lang-opt="es">ES</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -61,19 +68,17 @@
             <div class="hero__overlay"></div>
 
             <div class="hero__content reveal">
-                <p class="hero__eyebrow">Photography • Videography • Animation</p>
+                <p class="hero__eyebrow" data-i18n="hero.eyebrow">Photography • Videography • Animation</p>
                 <h1 class="hero__title">VANTE</h1>
-                <p class="hero__subtitle">
-                    Visual storytelling led by atmospheric photography, cinematic film, and 3D worldbuilding.
-                </p>
+                <p class="hero__subtitle" data-i18n="hero.subtitle">Visual storytelling led by atmospheric photography, cinematic film, and 3D worldbuilding.</p>
                 <div class="hero__actions">
-                    <a href="photography.html" class="button button--primary">Explore Photography</a>
-                    <a href="#showreel" class="button button--ghost">Watch Showreel</a>
+                    <a href="photography.html" class="button button--primary" data-i18n="hero.btnPhoto">Explore Photography</a>
+                    <a href="#showreel" class="button button--ghost" data-i18n="hero.btnReel">Watch Showreel</a>
                 </div>
             </div>
 
             <div class="hero__bottom">
-                <p class="hero__scroll">Scroll</p>
+                <p class="hero__scroll" data-i18n="hero.scroll">Scroll</p>
                 <span class="hero__line"></span>
             </div>
         </section>
@@ -81,11 +86,9 @@
         <!-- 2. SHOWREEL (COMPLETO Y LIMPIO) -->
         <section class="showreel section" id="showreel">
             <div class="section-heading reveal">
-                <p class="section-heading__eyebrow">Main Reel</p>
-                <h2 class="section-heading__title">Showreel</h2>
-                <p class="section-heading__text">
-                    A condensed look into the visual language of VANTE: light, atmosphere, rhythm and cinematic composition.
-                </p>
+                <p class="section-heading__eyebrow" data-i18n="reel.eyebrow">Main Reel</p>
+                <h2 class="section-heading__title" data-i18n="reel.title">Showreel</h2>
+                <p class="section-heading__text" data-i18n="reel.text">A condensed look into the visual language of VANTE: light, atmosphere, rhythm and cinematic composition.</p>
             </div>
 
             <div class="showreel__frame reveal">
@@ -108,11 +111,9 @@
         <!-- 3. FEATURED PROJECTS (AL HACER CLIC SE ABRE LA VENTANA EXPANDIBLE DEL PROYECTO) -->
         <section class="featured section" id="featured">
             <div class="section-heading reveal">
-                <p class="section-heading__eyebrow">Selected Work</p>
-                <h2 class="section-heading__title">Featured Projects</h2>
-                <p class="section-heading__text">
-                    Click any project to explore the full session, technical details, and behind the scenes.
-                </p>
+                <p class="section-heading__eyebrow" data-i18n="featured.eyebrow">Selected Work</p>
+                <h2 class="section-heading__title" data-i18n="featured.title">Featured Projects</h2>
+                <p class="section-heading__text" data-i18n="featured.text">Click any project to explore the full session, technical details, and behind the scenes.</p>
             </div>
 
             <div class="featured__grid">
@@ -196,11 +197,9 @@
         <!-- 4. DISCIPLINES (BENTO ASIMÉTRICO: PHOTOGRAPHY PROTAGONISTA) -->
         <section class="disciplines section" id="disciplines">
             <div class="section-heading reveal">
-                <p class="section-heading__eyebrow">Explore By Discipline</p>
-                <h2 class="section-heading__title">Disciplines</h2>
-                <p class="section-heading__text">
-                    Enter each dedicated gallery to browse full sessions, production reels, editing work and 3D worlds.
-                </p>
+                <p class="section-heading__eyebrow" data-i18n="disc.eyebrow">Explore By Discipline</p>
+                <h2 class="section-heading__title" data-i18n="disc.title">Disciplines</h2>
+                <p class="section-heading__text" data-i18n="disc.text">Enter each dedicated gallery to browse full sessions, production reels, editing work and 3D worlds.</p>
             </div>
 
             <div class="disciplines__bento">
@@ -209,12 +208,10 @@
                         <img src="photography/cinematic/cinematic-01.jpg" alt="Photography showcase">
                     </div>
                     <div class="discipline-card__content">
-                        <p class="discipline-card__eyebrow">01 • Primary Discipline</p>
-                        <h3 class="discipline-card__title">Photography</h3>
-                        <p class="discipline-card__text">
-                            Portraits, concerts, wildlife, products and cinematic stills built around light, contrast and authentic presence.
-                        </p>
-                        <span class="discipline-card__link">Enter Photography Gallery &rarr;</span>
+                        <p class="discipline-card__eyebrow" data-i18n="disc.photo.eyebrow">01 • Primary Discipline</p>
+                        <h3 class="discipline-card__title" data-i18n="disc.photo.title">Photography</h3>
+                        <p class="discipline-card__text" data-i18n="disc.photo.text">Portraits, concerts, wildlife, sports, products and cinematic stills built around light, contrast and authentic presence.</p>
+                        <span class="discipline-card__link" data-i18n="disc.photo.link">Enter Photography Gallery &rarr;</span>
                     </div>
                 </a>
 
@@ -223,12 +220,10 @@
                         <img src="videography/music-videos/cover.jpg" alt="Videography showcase">
                     </div>
                     <div class="discipline-card__content">
-                        <p class="discipline-card__eyebrow">02 • Production &amp; Editing</p>
-                        <h3 class="discipline-card__title">Videography</h3>
-                        <p class="discipline-card__text">
-                            Full video productions, music videos, short films, and dedicated post-production editing.
-                        </p>
-                        <span class="discipline-card__link">Explore Videography &rarr;</span>
+                        <p class="discipline-card__eyebrow" data-i18n="disc.video.eyebrow">02 • Production &amp; Editing</p>
+                        <h3 class="discipline-card__title" data-i18n="disc.video.title">Videography</h3>
+                        <p class="discipline-card__text" data-i18n="disc.video.text">Full video productions, music videos, short films, and dedicated post-production editing.</p>
+                        <span class="discipline-card__link" data-i18n="disc.video.link">Explore Videography &rarr;</span>
                     </div>
                 </a>
 
@@ -237,12 +232,10 @@
                         <img src="animation/project-01/cover.jpg" alt="Animation and 3D showcase">
                     </div>
                     <div class="discipline-card__content">
-                        <p class="discipline-card__eyebrow">03 • Digital Worlds</p>
-                        <h3 class="discipline-card__title">Animation &amp; 3D</h3>
-                        <p class="discipline-card__text">
-                            3D environments, cinematic lighting, creature studies and visual development.
-                        </p>
-                        <span class="discipline-card__link">Explore Animation &rarr;</span>
+                        <p class="discipline-card__eyebrow" data-i18n="disc.anim.eyebrow">03 • Digital Worlds</p>
+                        <h3 class="discipline-card__title" data-i18n="disc.anim.title">Animation &amp; 3D</h3>
+                        <p class="discipline-card__text" data-i18n="disc.anim.text">3D environments, cinematic lighting, creature studies and visual development.</p>
+                        <span class="discipline-card__link" data-i18n="disc.anim.link">Explore Animation &rarr;</span>
                     </div>
                 </a>
             </div>
@@ -256,14 +249,10 @@
                 </div>
 
                 <div class="about__content reveal">
-                    <p class="section-heading__eyebrow">About VANTE</p>
-                    <h2 class="about__title">A cinematic visual identity built through light, motion and emotion.</h2>
-                    <p class="about__text">
-                        VANTE is the creative identity of Emiliano Cervantes, focused on photography, videography, animation and visual storytelling. The work explores cinematic atmospheres, dramatic composition, emotional presence and the creation of visual worlds with a strong sense of mood.
-                    </p>
-                    <p class="about__text">
-                        The studio vision is to grow into a multidisciplinary production space where photography, film, music videos, animation and 3D projects coexist under one cohesive visual language.
-                    </p>
+                    <p class="section-heading__eyebrow" data-i18n="about.eyebrow">About VANTE</p>
+                    <h2 class="about__title" data-i18n="about.title">A cinematic visual identity built through light, motion and emotion.</h2>
+                    <p class="about__text" data-i18n="about.p1">VANTE is the creative identity of Emiliano Cervantes, focused on photography, videography, animation and visual storytelling. The work explores cinematic atmospheres, dramatic composition, emotional presence and the creation of visual worlds with a strong sense of mood.</p>
+                    <p class="about__text" data-i18n="about.p2">The studio vision is to grow into a multidisciplinary production space where photography, film, music videos, animation and 3D projects coexist under one cohesive visual language.</p>
 
                     <div class="about__skills">
                         <span>Lightroom</span>
@@ -277,8 +266,8 @@
                     </div>
 
                     <div class="about__actions">
-                        <a href="documents/cv.pdf" class="button button--primary" target="_blank" rel="noopener noreferrer">View CV</a>
-                        <a href="#contact" class="button button--ghost">Work With VANTE</a>
+                        <a href="documents/cv.pdf" class="button button--primary" target="_blank" rel="noopener noreferrer" data-i18n="about.cv">View CV</a>
+                        <a href="#contact" class="button button--ghost" data-i18n="about.cta">Work With VANTE</a>
                     </div>
                 </div>
             </div>
@@ -287,38 +276,31 @@
         <!-- 6. CONTACT -->
         <section class="contact section" id="contact">
             <div class="contact__content reveal">
-                <p class="section-heading__eyebrow">Let’s Create</p>
-                <h2 class="contact__title">Ready to build something cinematic?</h2>
-                <p class="contact__text">
-                    For photography sessions, video production, editing, or 3D animation projects, get in touch.
-                </p>
+                <p class="section-heading__eyebrow" data-i18n="contact.eyebrow">Let’s Create</p>
+                <h2 class="contact__title" data-i18n="contact.title">Ready to build something cinematic?</h2>
+                <p class="contact__text" data-i18n="contact.text">For photography sessions, video production, editing, or 3D animation projects, get in touch.</p>
 
                 <div class="contact__links">
                     <a href="mailto:studio.vante.emi@gmail.com" class="contact-link">
                         <span>Email</span>
                         <small>studio.vante.emi@gmail.com</small>
                     </a>
-
                     <a href="https://www.instagram.com/vante_emi/" class="contact-link" target="_blank" rel="noopener noreferrer">
                         <span>Instagram</span>
                         <small>@vante_emi</small>
                     </a>
-
                     <a href="https://www.behance.net/emiliancervant12" class="contact-link" target="_blank" rel="noopener noreferrer">
                         <span>Behance</span>
                         <small>Emiliano Cervantes</small>
                     </a>
-
                     <a href="https://www.youtube.com/channel/UCR0vCUIVFzbXsq7JYNRc4fA" class="contact-link" target="_blank" rel="noopener noreferrer">
                         <span>YouTube</span>
                         <small>VANTE</small>
                     </a>
-
                     <a href="https://www.artstation.com/vante_emi" class="contact-link" target="_blank" rel="noopener noreferrer">
                         <span>ArtStation</span>
                         <small>@vante_emi</small>
                     </a>
-
                     <a href="https://www.linkedin.com/in/emiliano-cervantes" class="contact-link" target="_blank" rel="noopener noreferrer">
                         <span>LinkedIn</span>
                         <small>Emiliano Cervantes</small>
@@ -336,7 +318,7 @@
                 <img src="assets/logo/logo-white.png" alt="VANTE Logo">
             </a>
             <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
-            <a href="#home" class="footer__top">Back to top</a>
+            <a href="#home" class="footer__top" data-i18n="footer.top">Back to top</a>
         </div>
     </footer>
 
@@ -351,6 +333,7 @@
     </div>
 
     <!-- IMPORTANTE: projects.js siempre va ANTES de script.js -->
+    <script src="js/i18n.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/script.js"></script>
 </body>

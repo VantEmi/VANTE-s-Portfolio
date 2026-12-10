@@ -27,11 +27,18 @@
                 <span></span><span></span>
             </button>
             <ul class="navbar__menu" id="navMenu">
-                <li><a href="photography.html">Photography</a></li>
-                <li><a href="videography.html">Videography</a></li>
-                <li><a href="animation.html" class="active">Animation</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+                <li><a href="photography.html" data-i18n="nav.photography">Photography</a></li>
+                <li><a href="videography.html" data-i18n="nav.videography">Videography</a></li>
+                <li><a href="animation.html" class="active" data-i18n="nav.animation">Animation</a></li>
+                <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta" data-i18n="nav.contact">Contact</a></li>
+                <li>
+                    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                        <span class="lang-toggle__opt is-active" data-lang-opt="en">EN</span>
+                        <span class="lang-toggle__sep">/</span>
+                        <span class="lang-toggle__opt" data-lang-opt="es">ES</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -39,12 +46,10 @@
     <main id="top">
         <section class="page-hero">
             <div class="page-hero__inner reveal">
-                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
-                <p class="section-heading__eyebrow">Motion • Form • Atmosphere</p>
-                <h1 class="page-hero__title">Animation &amp; 3D</h1>
-                <p class="page-hero__text">
-                    Click any project to expand renders, full video links, and technical 3D breakdowns.
-                </p>
+                <a href="index.html" class="page-hero__back" data-i18n="common.backHome">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow" data-i18n="animPage.eyebrow">Motion • Form • Atmosphere</p>
+                <h1 class="page-hero__title" data-i18n="animPage.title">Animation &amp; 3D</h1>
+                <p class="page-hero__text" data-i18n="animPage.text">Click any project to expand renders, full video links, and technical 3D breakdowns.</p>
             </div>
         </section>
 
@@ -70,7 +75,7 @@
                             <li>Environment Design</li>
                         </ul>
                         <div class="video-card__footer">
-                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                            <span class="video-card__more" data-i18n="animPage.more">Open Full Project &amp; Breakdown &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -94,7 +99,7 @@
                             <li>3D Blocking</li>
                         </ul>
                         <div class="video-card__footer">
-                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                            <span class="video-card__more" data-i18n="animPage.more">Open Full Project &amp; Breakdown &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -118,7 +123,7 @@
                             <li>Rendering</li>
                         </ul>
                         <div class="video-card__footer">
-                            <span class="video-card__more">Open Full Project &amp; Breakdown &rarr;</span>
+                            <span class="video-card__more" data-i18n="animPage.more">Open Full Project &amp; Breakdown &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -128,11 +133,11 @@
 
         <section class="subpage-cta section">
             <div class="subpage-cta__box reveal">
-                <p class="section-heading__eyebrow">Keep Exploring</p>
-                <h2 class="subpage-cta__title">Explore more visual work</h2>
-                <p class="subpage-cta__text">Browse the photography archive, watch videography reels, or get in touch.</p>
+                <p class="section-heading__eyebrow" data-i18n="photoPage.ctaEyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title" data-i18n="videoPage.ctaTitle">Explore more visual work</h2>
+                <p class="subpage-cta__text" data-i18n="animPage.ctaText">Browse the photography archive, watch videography reels, or get in touch.</p>
                 <div class="subpage-cta__actions">
-                    <a href="index.html#contact" class="button button--primary">Work With VANTE</a>
+                    <a href="index.html#contact" class="button button--primary" data-i18n="about.cta">Work With VANTE</a>
                     <a href="photography.html" class="button button--ghost">Photography &rarr;</a>
                     <a href="videography.html" class="button button--ghost">Videography &rarr;</a>
                 </div>
@@ -144,7 +149,7 @@
         <div class="footer__inner">
             <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
             <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
-            <a href="#top" class="footer__top">Back to top</a>
+            <a href="#top" class="footer__top" data-i18n="footer.top">Back to top</a>
         </div>
     </footer>
 
@@ -155,6 +160,7 @@
         <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
     </div>
 
+    <script src="js/i18n.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/script.js"></script>
 </body>

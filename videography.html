@@ -27,11 +27,18 @@
                 <span></span><span></span>
             </button>
             <ul class="navbar__menu" id="navMenu">
-                <li><a href="photography.html">Photography</a></li>
-                <li><a href="videography.html" class="active">Videography</a></li>
-                <li><a href="animation.html">Animation</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#contact" class="navbar__cta">Contact</a></li>
+                <li><a href="photography.html" data-i18n="nav.photography">Photography</a></li>
+                <li><a href="videography.html" class="active" data-i18n="nav.videography">Videography</a></li>
+                <li><a href="animation.html" data-i18n="nav.animation">Animation</a></li>
+                <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+                <li><a href="index.html#contact" class="navbar__cta" data-i18n="nav.contact">Contact</a></li>
+                <li>
+                    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                        <span class="lang-toggle__opt is-active" data-lang-opt="en">EN</span>
+                        <span class="lang-toggle__sep">/</span>
+                        <span class="lang-toggle__opt" data-lang-opt="es">ES</span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -39,21 +46,19 @@
     <main id="top">
         <section class="page-hero">
             <div class="page-hero__inner reveal">
-                <a href="index.html" class="page-hero__back">&larr; Back to Home</a>
-                <p class="section-heading__eyebrow">Film • Production • Post-Production</p>
-                <h1 class="page-hero__title">Videography</h1>
-                <p class="page-hero__text">
-                    Filter between full productions and dedicated video editing work. Click any project to watch the preview, access the full video, and view BTS details.
-                </p>
+                <a href="index.html" class="page-hero__back" data-i18n="common.backHome">&larr; Back to Home</a>
+                <p class="section-heading__eyebrow" data-i18n="videoPage.eyebrow">Film • Production • Post-Production</p>
+                <h1 class="page-hero__title" data-i18n="videoPage.title">Videography</h1>
+                <p class="page-hero__text" data-i18n="videoPage.text">Filter between full productions and dedicated video editing work. Click any project to watch the preview, access the full video, and view BTS details.</p>
             </div>
         </section>
 
         <section class="videography section">
             <!-- FILTROS: PRODUCTION vs VIDEO EDITING -->
             <div class="filter-bar reveal" aria-label="Videography filters">
-                <button class="filter-button active" data-filter="all">All</button>
-                <button class="filter-button" data-filter="production">Production</button>
-                <button class="filter-button" data-filter="editing">Video Editing</button>
+                <button class="filter-button active" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="filter-button" data-filter="production" data-i18n="filter.production">Production</button>
+                <button class="filter-button" data-filter="editing" data-i18n="filter.editing">Video Editing</button>
             </div>
 
             <div class="video-grid">
@@ -75,7 +80,7 @@
                         <h2 class="video-card__title">Music Video Project</h2>
                         <p class="video-card__text">A rhythm-driven visual piece directed, filmed and graded to support musical identity.</p>
                         <div class="video-card__footer">
-                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                            <span class="video-card__more" data-i18n="videoPage.more">View Project &amp; Full Link &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -92,7 +97,7 @@
                         <h2 class="video-card__title">Narrative Short Film</h2>
                         <p class="video-card__text">Narrative visual storytelling using silence, pacing, framing and emotional tension.</p>
                         <div class="video-card__footer">
-                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                            <span class="video-card__more" data-i18n="videoPage.more">View Project &amp; Full Link &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -109,7 +114,7 @@
                         <h2 class="video-card__title">Commercial Edit &amp; Color</h2>
                         <p class="video-card__text">Fast-paced commercial edit with sound design and cinematic grading in DaVinci Resolve.</p>
                         <div class="video-card__footer">
-                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                            <span class="video-card__more" data-i18n="videoPage.more">View Project &amp; Full Link &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -126,7 +131,7 @@
                         <h2 class="video-card__title">YouTube / Content Editing</h2>
                         <p class="video-card__text">Dynamic editing built around retention, pacing, custom subtitles and motion graphics.</p>
                         <div class="video-card__footer">
-                            <span class="video-card__more">View Project &amp; Full Link &rarr;</span>
+                            <span class="video-card__more" data-i18n="videoPage.more">View Project &amp; Full Link &rarr;</span>
                         </div>
                     </div>
                 </article>
@@ -135,11 +140,11 @@
 
         <section class="subpage-cta section">
             <div class="subpage-cta__box reveal">
-                <p class="section-heading__eyebrow">Keep Exploring</p>
-                <h2 class="subpage-cta__title">Explore more visual work</h2>
-                <p class="subpage-cta__text">Browse the photography archive, dive into 3D animation projects, or start a conversation.</p>
+                <p class="section-heading__eyebrow" data-i18n="photoPage.ctaEyebrow">Keep Exploring</p>
+                <h2 class="subpage-cta__title" data-i18n="videoPage.ctaTitle">Explore more visual work</h2>
+                <p class="subpage-cta__text" data-i18n="videoPage.ctaText">Browse the photography archive, dive into 3D animation projects, or start a conversation.</p>
                 <div class="subpage-cta__actions">
-                    <a href="index.html#contact" class="button button--primary">Start a Project</a>
+                    <a href="index.html#contact" class="button button--primary" data-i18n="videoPage.ctaBtn">Start a Project</a>
                     <a href="photography.html" class="button button--ghost">Photography &rarr;</a>
                     <a href="animation.html" class="button button--ghost">Animation &amp; 3D &rarr;</a>
                 </div>
@@ -151,7 +156,7 @@
         <div class="footer__inner">
             <a href="index.html" class="footer__brand"><img src="assets/logo/logo-white.png" alt="VANTE Logo"></a>
             <p class="footer__text">© <span id="currentYear"></span> VANTE. Creative Studio by Emiliano Cervantes.</p>
-            <a href="#top" class="footer__top">Back to top</a>
+            <a href="#top" class="footer__top" data-i18n="footer.top">Back to top</a>
         </div>
     </footer>
 
@@ -162,6 +167,7 @@
         <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rsaquo;</button>
     </div>
 
+    <script src="js/i18n.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/script.js"></script>
 </body>
